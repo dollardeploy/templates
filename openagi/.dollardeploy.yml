@@ -39,7 +39,7 @@ preLaunchNote: |
 app:
   type: docker-compose
   repositoryUrl: https://github.com/Spshulem/openAGI
-  sourceBranch: v0.0.74
+  sourceBranch: v0.0.83
   dockerComposeFile: docker-compose.yml
   mainPort: 43210
   env:
@@ -62,6 +62,8 @@ postLaunchNote: |
   daily model spend (default $10).
 
   For Telegram or SMS, point webhooks at `${APP_URL}/channels/telegram/webhook`
-  or `${APP_URL}/channels/twilio/webhook`.
+  or `${APP_URL}/channels/twilio/webhook`. The Telegram webhook refuses all
+  requests until `TELEGRAM_WEBHOOK_SECRET` is set in the daemon env
+  (`/data/.env`); pass the same value as `secret_token` to `setWebhook`.
 
   Docs: https://github.com/Spshulem/openAGI
