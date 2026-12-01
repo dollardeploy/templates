@@ -2896,6 +2896,42 @@
     "updatedAt": "2026-11-27T09:39:11+02:00"
   },
   {
+    "id": "sitewatcher",
+    "name": "SiteWatcher",
+    "intro": "Self-hosted website monitoring with public status pages.",
+    "description": "SiteWatcher tracks availability, response times, TLS certificate expiry, and\ndomain registration expiry. The dashboard keeps check history and can send\nalerts to Telegram. SQLite stores monitoring data in a shared volume.\n",
+    "logo": "https://cdn.jsdelivr.net/gh/dollardeploy/templates@a442579ad2951b065e4890ad8b03323698538cd7/sitewatcher/logo.svg",
+    "tags": [
+      "monitoring",
+      "uptime",
+      "oss"
+    ],
+    "requirements": {
+      "memory": 1024,
+      "cpu": 1,
+      "storage": 2
+    },
+    "services": [
+      "docker"
+    ],
+    "demoUrl": "https://monitoring.kurkov.dev/demo",
+    "app": {
+      "type": "docker-compose",
+      "repositoryUrl": "https://github.com/dollardeploy/templates",
+      "sourceBranch": "main",
+      "sourcePath": "sitewatcher",
+      "dockerComposeFile": "docker-compose.yml",
+      "mainPort": 8080,
+      "env": {
+        "PORT": "8080",
+        "SITEWATCHER_HOSTNAME": "${APP_HOSTNAME}"
+      }
+    },
+    "postLaunchNote": "Open a terminal on the server. From the directory with the deployed Compose file,\nrun `docker compose exec web sitewatcher setup` to create the owner account,\nthen sign in at the generated app URL.\n",
+    "createdAt": "2026-12-01T14:32:56+03:00",
+    "updatedAt": "2026-12-01T14:32:56+03:00"
+  },
+  {
     "id": "solid-nextjs",
     "name": "Solid Next.js (Free)",
     "logo": "https://cdn.jsdelivr.net/gh/dollardeploy/templates@f0e301768b5b13b7e7b84afdf328d6a4b70b74c1/solid-nextjs/logo.png",
