@@ -16,8 +16,10 @@ app:
   sourceBranch: main
   sourcePath: pterodactyl
   dockerComposeFile: docker-compose.yml
-  postStartCmd: source .env && docker compose exec panel php artisan p:user:make --email=${ADMIN_EMAIL} --password=${ADMIN_PASSWORD} --admin=1 --username=${ADMIN_USERNAME} --name-first=Test --name-last=Test || true
+  postStartCmd: bash ./create-admin.sh
   env:
+    # create-admin.sh waits for the first-start migrations before creating the admin
+    POST_START_TIMEOUT: "300"
     PTERODACTYL_PANEL_VERSION: "v1.15.2"
     PTERODACTYL_WINGS_VERSION: "v1.13.5"
     PORT: "3000"

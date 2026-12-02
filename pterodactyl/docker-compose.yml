@@ -86,6 +86,9 @@ services:
       - "./nginx/:/etc/nginx/http.d/"
       - "./certs/:/etc/letsencrypt/"
       - "./logs/:/app/storage/logs/"
+      # The image's MariaDB 11.x client requires TLS, which mariadb:10.5 lacks; without this
+      # the initial schema load fails and the panel answers 500.
+      - "./mariadb-client.cnf:/etc/my.cnf.d/zz-dollardeploy-client.cnf:ro"
     environment:
       <<: [*panel-environment, *mail-environment]
       DB_PASSWORD: *db-password

@@ -1,0 +1,6 @@
+# The panel loads its initial schema with the Alpine MariaDB 11.x `mysql` client,
+# which requires TLS by default. The bundled mariadb:10.5 server has no TLS, so the
+# schema load fails and every request returns 500. Connect without TLS inside the
+# private compose network.
+[client]
+skip-ssl
