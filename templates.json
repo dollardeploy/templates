@@ -127,7 +127,7 @@
         "BASEROW_PUBLIC_URL": "${APP_URL}",
         "SECRET_KEY": "${GENERATED_HASH}",
         "HEALTH_URL": "/_health",
-        "BASEROW_VERSION": "2.4.1"
+        "BASEROW_VERSION": "2.4.3"
       }
     },
     "requirements": {
@@ -143,7 +143,7 @@
       "docker"
     ],
     "createdAt": "2024-09-20T15:06:08+03:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-02T16:07:19+02:00"
   },
   {
     "id": "beszel",
@@ -1801,7 +1801,7 @@
       "backupCmd": "docker compose exec postgres pg_dumpall -U metabase > metabase.sql",
       "env": {
         "PORT": "3000",
-        "METABASE_VERSION": "v0.65.3.6"
+        "METABASE_VERSION": "v0.65.4"
       }
     },
     "introVideoUrl": "https://www.youtube-nocookie.com/embed/dnT2Xj52mnk",
@@ -1811,7 +1811,7 @@
       "docker"
     ],
     "createdAt": "2025-01-26T11:33:21+02:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-02T16:07:02+02:00"
   },
   {
     "id": "miniflux",
@@ -2192,7 +2192,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "mainPort": 8080,
       "env": {
-        "NTFY_VERSION": "v2.38.1",
+        "NTFY_VERSION": "v2.38.3",
         "PORT": "8080",
         "AUTH_DEFAULT_ACCESS": "read-write",
         "APP_HEALTHCHECK_PATH": "/v1/health",
@@ -2200,7 +2200,7 @@
       }
     },
     "createdAt": "2026-07-16T05:09:22+03:00",
-    "updatedAt": "2026-11-20T12:02:22+02:00"
+    "updatedAt": "2026-12-02T16:07:27+02:00"
   },
   {
     "id": "openagi",
@@ -2460,8 +2460,9 @@
       "mainPort": 8000,
       "env": {
         "PORT": "8000",
-        "PAPERLESS_VERSION": "3.4.2",
-        "GOTENBERG_VERSION": "8.38",
+        "PAPERLESS_VERSION": "3.5.1",
+        "GOTENBERG_VERSION": "8.40",
+        "PAPERLESS_ALLOWED_HOSTS": "*",
         "POSTGRES_PASSWORD": "${GENERATED_PWD}",
         "PAPERLESS_SECRET_KEY": "${GENERATED_SECRET}",
         "PAPERLESS_ADMIN_USER": "admin",
@@ -2473,7 +2474,7 @@
     "postLaunchNote": "Login with username **${PAPERLESS_ADMIN_USER}** and password **${PAPERLESS_ADMIN_PASSWORD}**.\n",
     "source": "https://github.com/dollardeploy/templates",
     "createdAt": "2026-08-24T10:39:34+03:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-02T16:08:06+02:00"
   },
   {
     "id": "pelican",
@@ -2735,7 +2736,7 @@
       "postStartCmd": "source .env && docker compose exec panel php artisan p:user:make --email=${ADMIN_EMAIL} --password=${ADMIN_PASSWORD} --admin=1 --username=${ADMIN_USERNAME} --name-first=Test --name-last=Test || true",
       "env": {
         "PTERODACTYL_PANEL_VERSION": "v1.15.2",
-        "PTERODACTYL_WINGS_VERSION": "v1.13.4",
+        "PTERODACTYL_WINGS_VERSION": "v1.13.5",
         "PORT": "3000",
         "APP_TIMEZONE": "UTC",
         "APP_SERVICE_AUTHOR": "admin@localhost",
@@ -2764,7 +2765,7 @@
     "postLaunchNote": "Use username `${ADMIN_USERNAME}` and password `${ADMIN_PASSWORD}` to login.",
     "description": "Pterodactyl is a modern, secure, and scalable game server anagement platform. \nBuilt with PHP, React, and Go, it isolates each game server in its own Docker container\nto maximize security and stability. The web-based interface provides real-time\nWebSocket consoles, role-based user access, a robust API, and SFTP file management.\nDesigned for both hobbyists and enterprises, it supports Minecraft, CS:GO, Rust, ARK, and more.\n",
     "createdAt": "2025-06-17T02:42:07+03:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-02T16:07:11+02:00"
   },
   {
     "id": "pterodactyl-wings",
@@ -2797,14 +2798,14 @@
         "WINGS_UID": "988",
         "WINGS_GID": "988",
         "WINGS_USERNAME": "pterodactyl",
-        "WINGS_VERSION": "v1.13.4"
+        "WINGS_VERSION": "v1.13.5"
       },
       "postStartCmd": "echo \"Wings daemon started. If you're using Pterodactyl Panel, make sure the node configuration points to port ${PORT_PANEL}.\"\n"
     },
     "postLaunchNote": "Wings has been deployed. Make sure your Panel connects to port `${PORT_PANEL}` and SFTP runs on `${PORT_SFTP}`.\nYou may configure node settings in the panel using the appropriate IP and port.\n",
     "description": "Pterodactyl Wings is Pterodactyl's server control plane, built for the rapidly changing\ngaming industry and designed to be highly performant and secure. Wings provides\nan HTTP API allowing you to interface directly with running server instances,\nfetch server logs, generate backups, and control all aspects of the server lifecycle.\n",
     "createdAt": "2025-06-21T03:19:38+03:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-02T16:06:53+02:00"
   },
   {
     "id": "rustfs",
@@ -3019,7 +3020,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "mainPort": 8080,
       "env": {
-        "STIRLING_PDF_VERSION": "3.3.0",
+        "STIRLING_PDF_VERSION": "3.4.0",
         "PORT": "8080",
         "APP_HEALTHCHECK_PATH": "/",
         "DOCKER_COMPOSE_PULL": "always",
@@ -3027,7 +3028,7 @@
       }
     },
     "createdAt": "2026-07-16T05:10:11+03:00",
-    "updatedAt": "2026-11-21T15:29:09+02:00"
+    "updatedAt": "2026-12-02T16:07:37+02:00"
   },
   {
     "id": "stripe-sync",
@@ -3142,7 +3143,7 @@
         "PORT": "3000",
         "APPVIEW_NAME": "Tangled",
         "COOKIE_SECRET": "${GENERATED_HASH}",
-        "TANGLED_VERSION": "v1.20.0",
+        "TANGLED_VERSION": "v1.20.1",
         "DEFAULT_KNOT": "",
         "PLC_URL": "https://plc.directory",
         "JETSTREAM_ENDPOINT": "wss://jetstream1.us-east.bsky.network/subscribe",
@@ -3152,7 +3153,7 @@
     },
     "postLaunchNote": "Your appview is at ${APP_URL}. Sign in with any atproto handle — accounts come\nfrom the network, not from this server.\n\nSet `DEFAULT_KNOT` to your knot's domain if you deployed the **Tangled Knot**\ntemplate, otherwise new repos land on the public default knot.\n",
     "createdAt": "2026-08-17T15:29:59+03:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-02T16:07:55+02:00"
   },
   {
     "id": "tangled-knot",
@@ -3413,7 +3414,7 @@
         "APP_SECRET": "${GENERATED_HASH}",
         "SERVER_URL": "${APP_URL}",
         "PGPASSWORD_SUPERUSER": "${GENERATED_PWD}",
-        "TAG": "v2.57.1",
+        "TAG": "v2.60.3",
         "STORAGE_TYPE": "local",
         "PORT": 3000,
         "PG_DATABASE_HOST": "db",
@@ -3431,7 +3432,7 @@
       ]
     },
     "createdAt": "2024-12-02T18:08:35+02:00",
-    "updatedAt": "2026-11-21T15:09:45+02:00"
+    "updatedAt": "2026-12-02T16:07:46+02:00"
   },
   {
     "id": "umami",
