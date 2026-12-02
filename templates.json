@@ -2793,6 +2793,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "mainPort": 8080,
       "env": {
+        "APP_HEALTHCHECK_ENABLE": "0",
         "PORT_PANEL": "8080",
         "PORT_SFTP": "2022",
         "TZ": "UTC",
@@ -2806,7 +2807,7 @@
     "postLaunchNote": "Wings has been deployed. Make sure your Panel connects to port `${PORT_PANEL}` and SFTP runs on `${PORT_SFTP}`.\nYou may configure node settings in the panel using the appropriate IP and port.\n",
     "description": "Pterodactyl Wings is Pterodactyl's server control plane, built for the rapidly changing\ngaming industry and designed to be highly performant and secure. Wings provides\nan HTTP API allowing you to interface directly with running server instances,\nfetch server logs, generate backups, and control all aspects of the server lifecycle.\n",
     "createdAt": "2025-06-21T03:19:38+03:00",
-    "updatedAt": "2026-12-02T16:06:53+02:00"
+    "updatedAt": "2026-12-03T00:35:53+02:00"
   },
   {
     "id": "rustfs",
