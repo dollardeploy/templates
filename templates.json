@@ -126,7 +126,7 @@
         "PORT": "3000",
         "BASEROW_PUBLIC_URL": "${APP_URL}",
         "SECRET_KEY": "${GENERATED_HASH}",
-        "HEALTH_URL": "/_health",
+        "APP_HEALTHCHECK_PATH": "/api/_health/",
         "BASEROW_VERSION": "2.4.3"
       }
     },
@@ -143,7 +143,7 @@
       "docker"
     ],
     "createdAt": "2024-09-20T15:06:08+03:00",
-    "updatedAt": "2026-12-02T16:07:19+02:00"
+    "updatedAt": "2026-12-03T00:14:51+02:00"
   },
   {
     "id": "beszel",
