@@ -3143,7 +3143,7 @@
         "PORT": "3000",
         "APPVIEW_NAME": "Tangled",
         "COOKIE_SECRET": "${GENERATED_HASH}",
-        "TANGLED_VERSION": "v1.20.1",
+        "TANGLED_VERSION": "v1.20.0",
         "DEFAULT_KNOT": "",
         "PLC_URL": "https://plc.directory",
         "JETSTREAM_ENDPOINT": "wss://jetstream1.us-east.bsky.network/subscribe",
@@ -3153,7 +3153,7 @@
     },
     "postLaunchNote": "Your appview is at ${APP_URL}. Sign in with any atproto handle — accounts come\nfrom the network, not from this server.\n\nSet `DEFAULT_KNOT` to your knot's domain if you deployed the **Tangled Knot**\ntemplate, otherwise new repos land on the public default knot.\n",
     "createdAt": "2026-08-17T15:29:59+03:00",
-    "updatedAt": "2026-12-02T16:07:55+02:00"
+    "updatedAt": "2026-12-02T18:19:45+02:00"
   },
   {
     "id": "tangled-knot",
