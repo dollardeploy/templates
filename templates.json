@@ -377,53 +377,6 @@
     "updatedAt": "2026-11-14T17:49:34+02:00"
   },
   {
-    "id": "cal-com-old",
-    "name": "Cal.com old",
-    "intro": "Cal.com is an open-source scheduling infrastructure for absolutely everyone.",
-    "logo": "https://cdn.jsdelivr.net/gh/dollardeploy/templates@f0e301768b5b13b7e7b84afdf328d6a4b70b74c1/cal.com/logo.png",
-    "experimental": true,
-    "tags": [
-      "oss",
-      "scheduling",
-      "calendar",
-      "booking",
-      "meeting"
-    ],
-    "requirements": {
-      "memory": 2048,
-      "cpu": 1,
-      "storage": 10
-    },
-    "app": {
-      "type": "next",
-      "mainPort": 3000,
-      "env": {
-        "NEXT_PUBLIC_WEBAPP_URL": "https://${APP_HOSTNAME}",
-        "NEXTAUTH_URL": "https://${APP_HOSTNAME}",
-        "NEXTAUTH_SECRET": "${GENERATED_HASH}",
-        "DATABASE_URL": "postgresql://postgres:postgres@$localhost:5432/postgres",
-        "CALENDSO_ENCRYPTION_KEY": "${GENERATED_HASH}",
-        "NEXT_PUBLIC_LICENSE_CONSENT": "agree"
-      },
-      "repositoryUrl": "https://github.com/calcom/cal.com.git",
-      "sourcePath": "apps/web",
-      "sourceBranch": "main",
-      "startScript": "start",
-      "buildScript": "build",
-      "installCmd": "yarn install --frozen-lockfile",
-      "preStartCmd": "npx prisma db push --skip-generate && yarn db-deploy",
-      "postStartCmd": "yarn db-seed"
-    },
-    "introVideoUrl": "https://www.youtube-nocookie.com/embed/60HJt8DOVNo",
-    "deployTime": "~10 minutes",
-    "description": "Cal.com is a scheduling infrastructure for everyone. It's an open source alternative to Calendly that allows you to schedule meetings efficiently and integrate with various calendar services.",
-    "services": [
-      "postgres"
-    ],
-    "createdAt": "2025-01-17T09:35:58+02:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
-  },
-  {
     "id": "chatwoot",
     "name": "Chatwoot",
     "intro": "Open source live chat software",
