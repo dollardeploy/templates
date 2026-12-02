@@ -20,6 +20,10 @@ app:
   dockerComposeFile: docker-compose.yml
   mainPort: 8080
   env:
+    # Wings exits at boot until a Panel node config (/etc/pterodactyl/config.yml) exists,
+    # and every Wings API route needs the node token, so no HTTP path can pass a
+    # readiness check on a standalone deploy.
+    APP_HEALTHCHECK_ENABLE: "0"
     PORT_PANEL: "8080"
     PORT_SFTP: "2022"
     TZ: "UTC"
