@@ -1,0 +1,57 @@
+id: tokedex
+name: Tokedex
+intro: "Open source LLM router and token gateway: one OpenAI-compatible API for 50+ providers, with keys, budgets and spend tracking."
+logo: logo.svg
+tags:
+  - ai
+  - llm
+  - gateway
+  - oss
+deployTime: ~3 minutes
+description: |
+  Tokedex by Artificial Analysis is an open source router and token management
+  gateway. Point your apps and agents at one OpenAI-compatible endpoint and route
+  to OpenAI, Anthropic, Gemini, Bedrock, Groq, DeepSeek and 50+ other providers.
+
+  Issue virtual keys per team or app, set budgets and spend alerts, and see
+  usage, traces and an audit log in the dashboard.
+
+  This template runs the Tokedex gateway with PostgreSQL (configuration, spend,
+  audit log, traces) and Redis (provider key cooldowns, stored conversations).
+  Data is persisted in Docker volumes.
+requirements:
+  memory: 2048
+  cpu: 1
+  storage: 10
+services:
+  - docker
+app:
+  type: docker-compose
+  repositoryUrl: https://github.com/dollardeploy/templates
+  sourcePath: tokedex
+  sourceBranch: main
+  dockerComposeFile: docker-compose.yml
+  mainPort: 3000
+  env:
+    PORT: "3000"
+    TOKEDEX_IMAGE_TAG: "0.1.1"
+    POSTGRES_IMAGE_TAG: "17"
+    REDIS_IMAGE_TAG: "7"
+    TOKEDEX_MASTER_KEY: "${GENERATED_SECRET}"
+    TOKEDEX_PUBLIC_URL: "${APP_URL}"
+    TOKEDEX_TRUSTED_PROXIES: "172.16.0.0/12"
+    TOKEDEX_POSTGRES_PASSWORD: "pg${GENERATED_HASH}"
+    APP_HEALTHCHECK_PATH: "/readyz"
+    APP_READY_TIMEOUT: 300
+    DOCKER_COMPOSE_WAIT_TIMEOUT: 300
+postLaunchNote: |
+  Open the app URL and sign in with the master key from the
+  `TOKEDEX_MASTER_KEY` environment variable.
+
+  Add provider keys in the dashboard, or as app environment variables
+  (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, ...) and redeploy.
+  Then create a virtual key and use `${APP_URL}/v1` as the OpenAI-compatible
+  base URL in your apps.
+
+  > To upgrade, change `TOKEDEX_IMAGE_TAG` and redeploy. Do not change
+  > `TOKEDEX_POSTGRES_PASSWORD` after the first launch.
