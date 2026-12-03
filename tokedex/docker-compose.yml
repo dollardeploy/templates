@@ -1,0 +1,162 @@
+# Tokedex self-hosted gateway, adapted from
+# https://github.com/ArtificialAnalysis/Tokedex/blob/main/compose.self-host.yaml
+#
+# The prebuilt tokedex/gateway image replaces the local build. Only the gateway
+# is published, on 127.0.0.1:${PORT}, so DollarDeploy's reverse proxy
+# terminates TLS. Postgres and Redis stay on the private compose network.
+#
+# Upgrade by changing TOKEDEX_IMAGE_TAG in the app environment and redeploying.
+# Provider keys set in the app environment (OPENAI_API_KEY, ...) are forwarded
+# to the gateway only when set; keys can also be stored in the dashboard.
+
+services:
+  postgres:
+    image: docker.io/postgres:${POSTGRES_IMAGE_TAG:-17}
+    environment:
+      POSTGRES_USER: tokedex
+      POSTGRES_PASSWORD: ${TOKEDEX_POSTGRES_PASSWORD:-tokedex-local-postgres}
+      POSTGRES_DB: tokedex
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tokedex -d tokedex"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: docker.io/redis:${REDIS_IMAGE_TAG:-7}
+    # Every key is state, not cache: eviction would drop a lease or a cooldown.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  gateway:
+    image: docker.io/tokedex/gateway:${TOKEDEX_IMAGE_TAG:-0.1.1}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - TOKEDEX_MASTER_KEY
+      - TOKEDEX_FINGERPRINT_KEY
+      - TOKEDEX_VERIFIER_ROOT
+      - TOKEDEX_PASSWORD_PEPPER
+      - TOKEDEX_STATE_DIR=/home/node/.tokedex
+      - TOKEDEX_KEK_DIR=/var/lib/tokedex/kek
+      - TOKEDEX_DATABASE_URL=postgres://tokedex:${TOKEDEX_POSTGRES_PASSWORD:-tokedex-local-postgres}@postgres:5432/tokedex
+      - TOKEDEX_DATABASE_MIGRATE=${TOKEDEX_DATABASE_MIGRATE:-auto}
+      - TOKEDEX_REDIS_URL=redis://redis:6379
+      - TOKEDEX_OBSERVABILITY_TEXT_CAPTURE=0
+      # The public URL browsers open the dashboard at, and the proxies whose
+      # X-Forwarded-For the sign-in limit may read (the Docker bridge, which
+      # requests from DollarDeploy's reverse proxy arrive from).
+      - TOKEDEX_PUBLIC_URL
+      - TOKEDEX_TRUSTED_PROXIES
+      # Spend alert e-mail, forwarded only when set.
+      - TOKEDEX_SMTP_URL
+      - TOKEDEX_SMTP_HOST
+      - TOKEDEX_SMTP_PORT
+      - TOKEDEX_SMTP_USER
+      - TOKEDEX_SMTP_PASSWORD
+      - TOKEDEX_SMTP_FROM
+      - TOKEDEX_SMTP_TLS
+      - TOKEDEX_MAX_REQUEST_BYTES
+      # Provider credentials, forwarded only when set.
+      - OPENAI_API_KEY
+      - ANTHROPIC_API_KEY
+      - GEMINI_API_KEY
+      - GOOGLE_AI_API_KEY
+      - XAI_API_KEY
+      - FIREWORKS_API_KEY
+      - TOKEDEX_FIREWORKS_BATCH_ACCOUNT_ID
+      - DEEPINFRA_API_KEY
+      - NOVITA_API_KEY
+      - DEEPSEEK_API_KEY
+      - STEPFUN_API_KEY
+      - XIAOMI_API_KEY
+      - TOKEDEX_XIAOMI_BATCH_ORIGIN
+      - ZAI_API_KEY
+      - COREWEAVE_API_KEY
+      - MOONSHOT_API_KEY
+      - BASETEN_API_KEY
+      - TOGETHERAI_API_KEY
+      - MINIMAX_API_KEY
+      - AZURE_API_KEY
+      - AZURE_RESOURCE_NAME
+      - WAFER_API_KEY
+      - DIGITALOCEAN_API_KEY
+      - NEBIUS_API_KEY
+      - SILICONFLOW_API_KEY
+      - MISTRAL_API_KEY
+      - PARASAIL_API_KEY
+      - GMI_API_KEY
+      - MAKORA_API_KEY
+      - CRUSOE_API_KEY
+      - DASHSCOPE_API_KEY
+      - BITDEER_API_KEY
+      - CEREBRAS_API_KEY
+      - CELERIS_API_KEY
+      - GROQ_API_KEY
+      - COMPACTIFAI_API_KEY
+      - SAMBANOVA_API_KEY
+      - SCW_SECRET_KEY
+      - PUBLIC_AI_API_KEY
+      - TINKER_API_KEY
+      - COHERE_API_KEY
+      - AGNES_API_KEY
+      - ARCEE_API_KEY
+      - FRIENDLI_AI_API_KEY
+      - HYPERBOLIC_API_KEY
+      - INCO_API_KEY
+      - TENCENT_API_KEY
+      - LIQUID_API_KEY
+      - META_API_KEY
+      - MODULAR_API_KEY
+      - REKA_API_KEY
+      - SARVAM_API_KEY
+      - UPSTAGE_API_KEY
+      - CLOUDFLARE_WORKERS_AI_API_KEY
+      - CLOUDFLARE_WORKERS_AI_ACCOUNT_ID
+      - DATABRICKS_API_KEY
+      - DATABRICKS_WORKSPACE
+      - AWS_BEDROCK_SECRET_ACCESS_KEY
+      - AWS_BEDROCK_ACCESS_KEY_ID
+      - AWS_BEDROCK_SESSION_TOKEN
+      - AWS_BEDROCK_API_KEY
+      - AWS_BEDROCK_REGION
+      - SNOWFLAKE_PRIVATE_KEY
+      - SNOWFLAKE_USER
+      - SNOWFLAKE_ACCOUNT
+      - VERTEX_SERVICE_ACCOUNT_JSON
+      - VERTEX_PROJECT
+    ports:
+      - 127.0.0.1:${PORT:-3000}:4000
+    volumes:
+      - state-data:/home/node/.tokedex
+      - kek-data:/var/lib/tokedex/kek
+      - auth-data:/home/node/.tokedex/auth
+      - spend-unwritten:/home/node/.tokedex/state/spend-unwritten
+    healthcheck:
+      test: ["CMD", "node", "dist/healthcheck.js", "http://127.0.0.1:4000/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  state-data:
+  postgres-data:
+  redis-data:
+  kek-data:
+  auth-data:
+  spend-unwritten:
