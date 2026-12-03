@@ -1010,7 +1010,7 @@
       "sourcePath": "evolution-api",
       "env": {
         "PORT": 8080,
-        "IMAGE_TAG": "v2.3.7",
+        "IMAGE_TAG": "v2.3.8",
         "SERVER_TYPE": "http",
         "SERVER_PORT": "${PORT}",
         "SERVER_URL": "${APP_URL}",
@@ -1078,7 +1078,7 @@
       "docker"
     ],
     "createdAt": "2025-05-15T10:21:20+03:00",
-    "updatedAt": "2026-11-14T17:49:34+02:00"
+    "updatedAt": "2026-12-03T09:01:58+02:00"
   },
   {
     "id": "ghost-cms",
