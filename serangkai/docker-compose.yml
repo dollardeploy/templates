@@ -1,0 +1,16 @@
+services:
+  serangkai:
+    image: ghcr.io/sewadahapp/serangkai:${SERANGKAI_VERSION:-0.9.0}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      SHARE_SECRET: ${SHARE_SECRET}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL}
+      STORAGE_PATH: /data/storage
+      DATABASE_PATH: /data/serangkai.db
+    volumes:
+      - ./data:/data
