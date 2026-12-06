@@ -37,7 +37,7 @@ app:
     - path: setup-passport-client.sh
   env:
     PORT: "8000"
-    SOLIDTIME_IMAGE_TAG: "0.23.0"
+    SOLIDTIME_IMAGE_TAG: "0.22.1"
     PUBLIC_URL: "${APP_URL}"
     PUBLIC_HOSTNAME: "${APP_HOSTNAME}"
     ADMIN_EMAIL: "${USER_EMAIL}"
