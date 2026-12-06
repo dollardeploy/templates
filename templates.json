@@ -2950,7 +2950,7 @@
       ],
       "env": {
         "PORT": "8000",
-        "SOLIDTIME_IMAGE_TAG": "0.22.1",
+        "SOLIDTIME_IMAGE_TAG": "0.23.0",
         "PUBLIC_URL": "${APP_URL}",
         "PUBLIC_HOSTNAME": "${APP_HOSTNAME}",
         "ADMIN_EMAIL": "${USER_EMAIL}",
@@ -2991,7 +2991,7 @@
     },
     "postLaunchNote": "First boot takes a few minutes while the database migrates and the app, queue,\nscheduler, and Gotenberg containers come up.\n\nPublic registration is **enabled** so you can create that first account\n(Solidtime disables it by default). Once you're in, you can lock signups by\nsetting `APP_ENABLE_REGISTRATION` to `false` in this app's **Environment**\nsettings and redeploying.\n\n**API tokens** work out of the box — the personal access client is created\nautomatically on first deploy.\n\n**Connecting the Solidtime desktop app / browser extension** needs an\n*Instance Client ID*. One is created automatically for the desktop app; find it\nin this deploy's **logs** (look for \"Solidtime Instance Client ID\"). Then in the\ndesktop app's Instance Settings enter:\n- Instance URL: **$[APP_URL]**\n- Client ID: *(the value from the logs)*\n\nFor a browser extension, create a client with its redirect URIs:\n`docker compose exec scheduler php artisan passport:client --name=browser-extension --redirect_uri=\"<chrome+firefox redirect uris>\"`\n\n**Custom domain:** Solidtime only accepts requests for the host in `PUBLIC_URL`\n(and its subdomains); other hostnames get HTTP 400. If you add a custom domain,\nset `PUBLIC_URL` to it, or add the extra hostname to `TRUSTED_HOSTS`\n(comma-separated) in **Environment** settings, then redeploy.\n\nEmail uses the `log` driver by default (no mail is sent). To enable signup\nverification and invites, set the `MAIL_*` values in **Environment** settings\n(host, port, username, password, encryption) and switch `MAIL_MAILER` to `smtp`,\nthen redeploy.\n",
     "createdAt": "2026-06-05T19:57:23+03:00",
-    "updatedAt": "2026-11-30T08:33:27+02:00"
+    "updatedAt": "2026-12-06T09:24:35+02:00"
   },
   {
     "id": "stirling-pdf",
