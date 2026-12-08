@@ -16,7 +16,7 @@ Data is persisted in Docker volumes (`langfuse_*_data`).
 
 | Env | Default | Description |
 | --- | --- | --- |
-| `LANGFUSE_IMAGE_TAG` | `4.77.0` | Langfuse web + worker image tag. Change and redeploy to upgrade |
+| `LANGFUSE_IMAGE_TAG` | `4.90.0` | Langfuse web + worker image tag. Change and redeploy to upgrade |
 | `CLICKHOUSE_IMAGE_TAG` | `26.3.62.3` | ClickHouse image tag |
 | `POSTGRES_IMAGE_TAG` | `17` | PostgreSQL image tag |
 | `REDIS_IMAGE_TAG` | `7` | Redis image tag |
