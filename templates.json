@@ -1197,11 +1197,11 @@
       "env": {
         "DOCKER_COMPOSE_BUILD": 1,
         "PORT": 8080,
-        "OLLAMA_VERSION": "0.40.19"
+        "OLLAMA_VERSION": "0.40.18"
       }
     },
     "createdAt": "2025-11-01T10:19:48+02:00",
-    "updatedAt": "2026-12-07T23:40:01-08:00"
+    "updatedAt": "2026-12-07T23:50:48-08:00"
   },
   {
     "id": "graylog",
