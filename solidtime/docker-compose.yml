@@ -36,14 +36,21 @@ services:
       - "app-storage:/var/www/html/storage"
       - "./logs:/var/www/html/storage/logs"
       - "./app-storage:/var/www/html/storage/app"
+    # The image boot (migrate, storage:link, optimize:clear, optimize) writes to the
+    # shared storage volume, so containers boot one at a time: app (migrates), then
+    # scheduler, then queue. A container that exits during a concurrent boot is
+    # reported unhealthy and fails the deploy.
     environment:
       CONTAINER_MODE: scheduler
+      AUTO_DB_MIGRATE: "false"
     healthcheck:
       test: ["CMD", "healthcheck"]
     env_file:
       - laravel.env
     depends_on:
       database:
+        condition: service_healthy
+      app:
         condition: service_healthy
   queue:
     restart: always
@@ -58,12 +65,15 @@ services:
     environment:
       CONTAINER_MODE: worker
       WORKER_COMMAND: "php /var/www/html/artisan queue:work"
+      AUTO_DB_MIGRATE: "false"
     healthcheck:
       test: ["CMD", "healthcheck"]
     env_file:
       - laravel.env
     depends_on:
       database:
+        condition: service_healthy
+      scheduler:
         condition: service_healthy
   database:
     restart: always
