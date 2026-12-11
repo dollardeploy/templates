@@ -20,8 +20,8 @@ app:
   env:
     # create-admin.sh waits for the first-start migrations before creating the admin
     POST_START_TIMEOUT: "300"
-    PTERODACTYL_PANEL_VERSION: "v1.15.2"
-    PTERODACTYL_WINGS_VERSION: "v1.13.5"
+    PTERODACTYL_PANEL_VERSION: "v1.15.3"
+    PTERODACTYL_WINGS_VERSION: "v1.13.6"
     PORT: "3000"
     APP_TIMEZONE: "UTC"
     APP_SERVICE_AUTHOR: "admin@localhost"
