@@ -127,7 +127,7 @@
         "BASEROW_PUBLIC_URL": "${APP_URL}",
         "SECRET_KEY": "${GENERATED_HASH}",
         "APP_HEALTHCHECK_PATH": "/api/_health/",
-        "BASEROW_VERSION": "2.4.3"
+        "BASEROW_VERSION": "3.0.0"
       }
     },
     "requirements": {
@@ -143,7 +143,7 @@
       "docker"
     ],
     "createdAt": "2024-09-20T15:06:08+03:00",
-    "updatedAt": "2026-12-03T00:14:51+02:00"
+    "updatedAt": "2026-12-10T23:02:29-08:00"
   },
   {
     "id": "beszel",
@@ -1801,7 +1801,7 @@
       "backupCmd": "docker compose exec postgres pg_dumpall -U metabase > metabase.sql",
       "env": {
         "PORT": "3000",
-        "METABASE_VERSION": "v0.65.4"
+        "METABASE_VERSION": "v0.65.8.2"
       }
     },
     "introVideoUrl": "https://www.youtube-nocookie.com/embed/dnT2Xj52mnk",
@@ -1811,7 +1811,7 @@
       "docker"
     ],
     "createdAt": "2025-01-26T11:33:21+02:00",
-    "updatedAt": "2026-12-03T00:04:45+02:00"
+    "updatedAt": "2026-12-10T23:02:17-08:00"
   },
   {
     "id": "miniflux",
@@ -1966,7 +1966,7 @@
         "PORT": 5678,
         "N8N_HOST": "${APP_HOSTNAME}",
         "N8N_PORT": "${PORT}",
-        "N8N_VERSION": "2.49.6",
+        "N8N_VERSION": "2.50.6",
         "N8N_PROTOCOL": "https",
         "WEBHOOK_URL": "${APP_URL}",
         "GENERIC_TIMEZONE": "UTC",
@@ -1995,7 +1995,7 @@
       ]
     },
     "createdAt": "2025-04-29T10:51:14+03:00",
-    "updatedAt": "2026-12-03T09:20:01+02:00"
+    "updatedAt": "2026-12-10T23:02:23-08:00"
   },
   {
     "id": "nextcloud",
@@ -2736,8 +2736,8 @@
       "postStartCmd": "bash ./create-admin.sh",
       "env": {
         "POST_START_TIMEOUT": "300",
-        "PTERODACTYL_PANEL_VERSION": "v1.15.2",
-        "PTERODACTYL_WINGS_VERSION": "v1.13.5",
+        "PTERODACTYL_PANEL_VERSION": "v1.15.3",
+        "PTERODACTYL_WINGS_VERSION": "v1.13.6",
         "PORT": "3000",
         "APP_TIMEZONE": "UTC",
         "APP_SERVICE_AUTHOR": "admin@localhost",
@@ -2766,7 +2766,7 @@
     "postLaunchNote": "Use username `${ADMIN_USERNAME}` and password `${ADMIN_PASSWORD}` to login.",
     "description": "Pterodactyl is a modern, secure, and scalable game server anagement platform. \nBuilt with PHP, React, and Go, it isolates each game server in its own Docker container\nto maximize security and stability. The web-based interface provides real-time\nWebSocket consoles, role-based user access, a robust API, and SFTP file management.\nDesigned for both hobbyists and enterprises, it supports Minecraft, CS:GO, Rust, ARK, and more.\n",
     "createdAt": "2025-06-17T02:42:07+03:00",
-    "updatedAt": "2026-12-03T00:26:34+02:00"
+    "updatedAt": "2026-12-10T23:02:35-08:00"
   },
   {
     "id": "pterodactyl-wings",
