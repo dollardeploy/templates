@@ -2800,14 +2800,14 @@
         "WINGS_UID": "988",
         "WINGS_GID": "988",
         "WINGS_USERNAME": "pterodactyl",
-        "WINGS_VERSION": "v1.13.5"
+        "WINGS_VERSION": "v1.13.6"
       },
       "postStartCmd": "echo \"Wings daemon started. If you're using Pterodactyl Panel, make sure the node configuration points to port ${PORT_PANEL}.\"\n"
     },
     "postLaunchNote": "Wings has been deployed. Make sure your Panel connects to port `${PORT_PANEL}` and SFTP runs on `${PORT_SFTP}`.\nYou may configure node settings in the panel using the appropriate IP and port.\n",
     "description": "Pterodactyl Wings is Pterodactyl's server control plane, built for the rapidly changing\ngaming industry and designed to be highly performant and secure. Wings provides\nan HTTP API allowing you to interface directly with running server instances,\nfetch server logs, generate backups, and control all aspects of the server lifecycle.\n",
     "createdAt": "2025-06-21T03:19:38+03:00",
-    "updatedAt": "2026-12-03T00:35:53+02:00"
+    "updatedAt": "2026-12-11T23:02:10-08:00"
   },
   {
     "id": "rustfs",
