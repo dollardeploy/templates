@@ -614,7 +614,7 @@
         "PORT": 3000,
         "SERVER_URL": "${APP_URL}",
         "PASSWORD": "${GENERATED_PWD}",
-        "CODE_SERVER_VERSION": "4.146.0"
+        "CODE_SERVER_VERSION": "4.150.0"
       },
       "preStartCmd": "mkdir -p ../.local && mkdir -p ../.config"
     },
@@ -624,7 +624,7 @@
       "docker"
     ],
     "createdAt": "2024-12-15T14:42:55Z",
-    "updatedAt": "2026-12-03T09:11:08+02:00"
+    "updatedAt": "2026-12-16T23:03:04-08:00"
   },
   {
     "id": "courselit",
@@ -1801,7 +1801,7 @@
       "backupCmd": "docker compose exec postgres pg_dumpall -U metabase > metabase.sql",
       "env": {
         "PORT": "3000",
-        "METABASE_VERSION": "v0.65.8.2"
+        "METABASE_VERSION": "v0.65.9.2"
       }
     },
     "introVideoUrl": "https://www.youtube-nocookie.com/embed/dnT2Xj52mnk",
@@ -1811,7 +1811,7 @@
       "docker"
     ],
     "createdAt": "2025-01-26T11:33:21+02:00",
-    "updatedAt": "2026-12-10T23:02:17-08:00"
+    "updatedAt": "2026-12-16T23:02:56-08:00"
   },
   {
     "id": "miniflux",
@@ -1966,7 +1966,7 @@
         "PORT": 5678,
         "N8N_HOST": "${APP_HOSTNAME}",
         "N8N_PORT": "${PORT}",
-        "N8N_VERSION": "2.50.6",
+        "N8N_VERSION": "2.50.9",
         "N8N_PROTOCOL": "https",
         "WEBHOOK_URL": "${APP_URL}",
         "GENERIC_TIMEZONE": "UTC",
@@ -1995,7 +1995,7 @@
       ]
     },
     "createdAt": "2025-04-29T10:51:14+03:00",
-    "updatedAt": "2026-12-10T23:02:23-08:00"
+    "updatedAt": "2026-12-16T23:03:19-08:00"
   },
   {
     "id": "nextcloud",
@@ -3856,8 +3856,8 @@
         "MYSQL_ROOT_PASSWORD": "${GENERATED_PWD}",
         "PUBLIC_URL": "${APP_URL}",
         "PORT": "8080",
-        "WORDPRESS_VERSION": "7.1.5",
-        "MARIADB_VERSION": "11.8.9-noble"
+        "WORDPRESS_VERSION": "7.2.0",
+        "MARIADB_VERSION": "11.8.10-noble"
       },
       "preStartCmd": "bash ./fixdocker.sh",
       "files": [
@@ -3868,7 +3868,7 @@
       ]
     },
     "createdAt": "2024-11-25T21:39:49+02:00",
-    "updatedAt": "2026-11-26T09:05:49+02:00"
+    "updatedAt": "2026-12-16T23:03:12-08:00"
   },
   {
     "id": "zulipchat",
