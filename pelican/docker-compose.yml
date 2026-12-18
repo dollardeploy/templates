@@ -1,6 +1,6 @@
 services:
   panel:
-    image: ghcr.io/pelican-dev/panel:latest
+    image: ghcr.io/pelican/panel:${PELICAN_PANEL_VERSION:-latest}
     restart: always
     networks:
       - default
@@ -20,7 +20,7 @@ services:
       BEHIND_PROXY: "true"
 
   wings:
-    image: ghcr.io/pelican-dev/wings:latest
+    image: ghcr.io/pelican/wings:${PELICAN_WINGS_VERSION:-latest}
     restart: always
     networks:
       - wings0
