@@ -2022,7 +2022,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "mainPort": 8080,
       "env": {
-        "NEXTCLOUD_VERSION": "35.0.3-apache",
+        "NEXTCLOUD_VERSION": "35.0.4-apache",
         "COMPOSE_PROFILES": "withdb,withredis",
         "MYSQL_PASSWORD": "${GENERATED_PWD}",
         "MYSQL_DATABASE": "nextcloud",
@@ -2035,7 +2035,7 @@
       "docker"
     ],
     "createdAt": "2025-12-01T09:53:48+02:00",
-    "updatedAt": "2026-11-26T09:24:51+02:00"
+    "updatedAt": "2026-12-18T09:02:52+02:00"
   },
   {
     "id": "nextjs-boilerplate",
