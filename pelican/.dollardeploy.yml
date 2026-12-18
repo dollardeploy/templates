@@ -19,6 +19,8 @@ app:
   dockerComposeFile: docker-compose.yml
   env:
     PORT: "3000"
+    PELICAN_PANEL_VERSION: "v1.0.0"
+    PELICAN_WINGS_VERSION: "v1.0.0"
     # Panel
     APP_TIMEZONE: "UTC"
     ADMIN_EMAIL: "${USER_EMAIL}"
