@@ -1,0 +1,38 @@
+id: serangkai
+name: Serangkai
+intro: A self-hosted workspace where you and your AI agents publish interactive work.
+description: |
+  Serangkai gives agent-produced work a permanent home. Agents publish reports,
+  dashboards, diagrams, charts, and small HTML apps through MCP with scoped,
+  revocable tokens. Every piece gets its own page, folder, version history, and
+  optional share link. Everything is private by default and stored on your own disk.
+logo: logo.svg
+requirements:
+  memory: 512
+  cpu: 1
+  storage: 2
+deployTime: ~3 minutes
+tags:
+  - ai
+  - agents
+  - mcp
+  - documents
+  - self-hosted
+app:
+  type: docker-compose
+  repositoryUrl: https://github.com/dollardeploy/templates
+  sourceBranch: main
+  sourcePath: serangkai
+  dockerComposeFile: docker-compose.yml
+  env:
+    SERANGKAI_VERSION: "0.9.0"
+    ADMIN_USERNAME: admin
+    ADMIN_PASSWORD: "${GENERATED_PWD}"
+    JWT_SECRET: "${GENERATED_SECRET}"
+    SHARE_SECRET: "${GENERATED_HASH}"
+    PUBLIC_BASE_URL: "${APP_URL}"
+postLaunchNote: |
+  Sign in with the ADMIN_USERNAME and ADMIN_PASSWORD shown in your deployment
+  environment. Connect agents from the Agents page using the setup prompt and
+  scoped tokens. All data lives in ./data (SQLite plus local files) — keep that
+  directory for backups.
