@@ -1354,16 +1354,16 @@
       "dockerComposeFile": "docker-compose.yml",
       "env": {
         "PORT": "3000",
-        "WORKERS_PORT": "3001",
+        "WORKERS_PORT": "8289",
         "INNGEST_EVENT_KEY": "ek_${GENERATED_HASH}",
         "INNGEST_SIGNING_KEY": "${GENERATED_SECRET}",
         "INNGEST_ENV": "prod",
         "INNGEST_DEV": 0,
-        "TAG": "v1.53.0"
+        "TAG": "v1.56.0"
       }
     },
     "createdAt": "2025-07-29T16:40:11+03:00",
-    "updatedAt": "2026-12-22T09:37:52+02:00"
+    "updatedAt": "2026-12-22T12:21:54+02:00"
   },
   {
     "id": "langfuse",
