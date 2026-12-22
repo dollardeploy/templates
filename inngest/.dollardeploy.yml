@@ -24,9 +24,10 @@ app:
   dockerComposeFile: docker-compose.yml
   env:
     PORT: "3000"
-    WORKERS_PORT: "3001"
+    # Published next to PORT, keep it away from 3000+ where DollarDeploy assigns PORT
+    WORKERS_PORT: "8289"
     INNGEST_EVENT_KEY: "ek_${GENERATED_HASH}"
     INNGEST_SIGNING_KEY: "${GENERATED_SECRET}"
     INNGEST_ENV: prod
     INNGEST_DEV: 0
-    TAG: "v1.53.0"
+    TAG: "v1.56.0"
