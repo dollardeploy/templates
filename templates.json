@@ -2149,7 +2149,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "env": {
         "PORT": "4567",
-        "NODEBB_VERSION": "v4.16.9",
+        "NODEBB_VERSION": "v4.17.0",
         "NODEBB_URL": "${APP_URL}",
         "REDIS_PASSWORD": "redis",
         "NODEBB_ADMIN_PASSWORD": "${GENERATED_PWD}",
@@ -2161,7 +2161,7 @@
     },
     "postLaunchNote": "Username is **admin** and password is **${GENERATED_PWD}**. After deploy, give time to the app to build and get ready (5 mins).\n",
     "createdAt": "2025-08-27T00:32:05+03:00",
-    "updatedAt": "2026-12-02T16:10:11+02:00"
+    "updatedAt": "2026-12-22T12:11:39+02:00"
   },
   {
     "id": "ntfy",
