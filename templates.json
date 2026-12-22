@@ -1359,11 +1359,11 @@
         "INNGEST_SIGNING_KEY": "${GENERATED_SECRET}",
         "INNGEST_ENV": "prod",
         "INNGEST_DEV": 0,
-        "TAG": "v1.56.0"
+        "TAG": "v1.53.0"
       }
     },
     "createdAt": "2025-07-29T16:40:11+03:00",
-    "updatedAt": "2026-12-22T09:28:09+02:00"
+    "updatedAt": "2026-12-22T09:37:52+02:00"
   },
   {
     "id": "langfuse",
