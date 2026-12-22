@@ -2460,7 +2460,7 @@
       "mainPort": 8000,
       "env": {
         "PORT": "8000",
-        "PAPERLESS_VERSION": "3.6.1",
+        "PAPERLESS_VERSION": "3.5.1",
         "GOTENBERG_VERSION": "8.40",
         "PAPERLESS_ALLOWED_HOSTS": "*",
         "POSTGRES_PASSWORD": "${GENERATED_PWD}",
@@ -2474,7 +2474,7 @@
     "postLaunchNote": "Login with username **${PAPERLESS_ADMIN_USER}** and password **${PAPERLESS_ADMIN_PASSWORD}**.\n",
     "source": "https://github.com/dollardeploy/templates",
     "createdAt": "2026-08-24T10:39:34+03:00",
-    "updatedAt": "2026-12-22T09:05:17+02:00"
+    "updatedAt": "2026-12-22T09:16:38+02:00"
   },
   {
     "id": "pelican",
