@@ -1366,6 +1366,51 @@
     "updatedAt": "2026-12-22T12:21:54+02:00"
   },
   {
+    "id": "kwant",
+    "name": "kwant",
+    "intro": "Your own team of AI bots in one self-hosted Rust binary with SQLite: spaces, handoffs, approvals and routines.",
+    "logo": "https://cdn.jsdelivr.net/gh/dollardeploy/templates@443adeecb03a18a37b4cd3578de2aed00f0199d3/kwant/logo.svg",
+    "tags": [
+      "ai",
+      "agent",
+      "assistant",
+      "automation",
+      "mcp",
+      "oss",
+      "docker"
+    ],
+    "deployTime": "~3 minutes",
+    "description": "kwant is an open-source, self-hosted platform for a team of AI bots. It ships\nas a single Rust binary with SQLite and the web app inside: no external\ndatabase, no message broker.\n\n- Isolated spaces: keep work accounts and private models apart\n- Bot teams with `@mention` handoffs between coding, research and ops bots\n- Use your existing AI accounts or local Ollama / OpenAI-compatible endpoints,\n  with failover to the next account when one hits its usage limit\n- Scheduled routines, MCP client tools and human approval gates\n- Web UI and Telegram\n\nRuns the official `ghcr.io/alexsergivan/kwnt` image alone, without the\noptional Laya router or the bots' private browser. All state lives in the\n`kwnt-data` volume, so a backup is a backup of `/data`.\n\nLicense: AGPL-3.0. Source: https://github.com/alexsergivan/kwant\n",
+    "requirements": {
+      "memory": 1024,
+      "cpu": 1,
+      "storage": 5
+    },
+    "services": [
+      "docker"
+    ],
+    "preLaunchNote": "You will need an account with an AI provider (OpenAI, Anthropic, ...) or an\nOpenAI-compatible endpoint. Add it in the web UI after launch.\n",
+    "app": {
+      "type": "docker-compose",
+      "repositoryUrl": "https://github.com/dollardeploy/templates",
+      "sourcePath": "kwant",
+      "sourceBranch": "main",
+      "dockerComposeFile": "docker-compose.yml",
+      "mainPort": 8799,
+      "env": {
+        "PORT": "8799",
+        "APP_HEALTHCHECK_PATH": "/api/health",
+        "KWNT_VERSION": "0.12.35",
+        "KWNT_API_TOKEN": "${GENERATED_SECRET}",
+        "KWNT_ALLOWED_ORIGINS": "${APP_URL}",
+        "KWNT_SIGNIN_HINT": "Sign in with the KWNT_API_TOKEN value from the app's environment variables in DollarDeploy."
+      }
+    },
+    "postLaunchNote": "kwant is running!\n\nWeb UI: ${APP_URL}\n\nSign in with this token (also in the `KWNT_API_TOKEN` app env var):\n\n`${KWNT_API_TOKEN}`\n\nThe browser stays signed in for a year. Add more devices under\n**Settings -> Signed-in devices**.\n\n> To upgrade, change `KWNT_VERSION` to a newer tag and redeploy.\n\nDocs: https://kwant.si/docs/install\n",
+    "createdAt": "2026-12-23T11:38:02+02:00",
+    "updatedAt": "2026-12-23T11:38:02+02:00"
+  },
+  {
     "id": "langfuse",
     "name": "Langfuse",
     "intro": "Open source LLM engineering platform: tracing, evals, prompt management and metrics.",
