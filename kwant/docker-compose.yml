@@ -1,0 +1,23 @@
+# kwant: one Rust binary with SQLite and the web app inside, all state in /data.
+# Runs kwnt alone, as the official store listings do, without the optional Laya
+# router or the bots' browser. The host port is loopback-only, so it is reached
+# only through DollarDeploy's HTTPS reverse proxy.
+services:
+  kwnt:
+    image: ghcr.io/alexsergivan/kwnt:${KWNT_VERSION:-0.12.35}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${PORT:-8799}:8799"
+    environment:
+      # Sign-in token, 16+ characters
+      KWNT_API_TOKEN: "${KWNT_API_TOKEN:?KWNT_API_TOKEN is required}"
+      # The app's HTTPS address (comma list)
+      KWNT_ALLOWED_ORIGINS: ${KWNT_ALLOWED_ORIGINS:-}
+      KWNT_SIGNIN_HINT: ${KWNT_SIGNIN_HINT:-}
+    volumes:
+      # Named volume: inherits uid 10001 ownership from the image
+      - kwnt-data:/data
+
+volumes:
+  kwnt-data:
