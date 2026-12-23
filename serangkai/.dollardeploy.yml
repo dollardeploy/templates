@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/dollardeploy/.github/refs/heads/main/template.schema.json
 id: serangkai
 name: Serangkai
 intro: A self-hosted workspace where you and your AI agents publish interactive work.
@@ -11,6 +12,8 @@ requirements:
   memory: 512
   cpu: 1
   storage: 2
+services:
+  - docker
 deployTime: ~3 minutes
 tags:
   - ai
@@ -24,15 +27,27 @@ app:
   sourceBranch: main
   sourcePath: serangkai
   dockerComposeFile: docker-compose.yml
+  mainPort: 3000
   env:
+    PORT: "3000"
+    APP_HEALTHCHECK_PATH: /api/health
     SERANGKAI_VERSION: "0.9.0"
     ADMIN_USERNAME: admin
     ADMIN_PASSWORD: "${GENERATED_PWD}"
     JWT_SECRET: "${GENERATED_SECRET}"
     SHARE_SECRET: "${GENERATED_HASH}"
     PUBLIC_BASE_URL: "${APP_URL}"
+    TRUST_PROXY: "true"
 postLaunchNote: |
-  Sign in with the ADMIN_USERNAME and ADMIN_PASSWORD shown in your deployment
-  environment. Connect agents from the Agents page using the setup prompt and
-  scoped tokens. All data lives in ./data (SQLite plus local files) — keep that
-  directory for backups.
+  Serangkai is running!
+
+  Web UI: ${APP_URL}
+
+  - **Username**: ${ADMIN_USERNAME}
+  - **Password**: ${ADMIN_PASSWORD}
+
+  Connect agents from the Agents page using the setup prompt and scoped tokens.
+  All data (SQLite plus uploaded files) lives in the `serangkai-data` volume.
+
+  > To upgrade, change `SERANGKAI_VERSION` and redeploy. Changing `JWT_SECRET`
+  > signs every browser out; changing `SHARE_SECRET` breaks unlisted links.
