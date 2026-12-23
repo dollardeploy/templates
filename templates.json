@@ -2899,6 +2899,51 @@
     "updatedAt": "2026-12-04T09:03:41+02:00"
   },
   {
+    "id": "serangkai",
+    "name": "Serangkai",
+    "intro": "A self-hosted workspace where you and your AI agents publish interactive work.",
+    "description": "Serangkai gives agent-produced work a permanent home. Agents publish reports,\ndashboards, diagrams, charts, and small HTML apps through MCP with scoped,\nrevocable tokens. Every piece gets its own page, folder, version history, and\noptional share link. Everything is private by default and stored on your own disk.\n",
+    "logo": "https://cdn.jsdelivr.net/gh/dollardeploy/templates@291aef637c96301d254db130c5f8f7e3eb0fb9c9/serangkai/logo.svg",
+    "requirements": {
+      "memory": 512,
+      "cpu": 1,
+      "storage": 2
+    },
+    "services": [
+      "docker"
+    ],
+    "deployTime": "~3 minutes",
+    "tags": [
+      "ai",
+      "agents",
+      "mcp",
+      "documents",
+      "self-hosted"
+    ],
+    "app": {
+      "type": "docker-compose",
+      "repositoryUrl": "https://github.com/dollardeploy/templates",
+      "sourceBranch": "main",
+      "sourcePath": "serangkai",
+      "dockerComposeFile": "docker-compose.yml",
+      "mainPort": 3000,
+      "env": {
+        "PORT": "3000",
+        "APP_HEALTHCHECK_PATH": "/api/health",
+        "SERANGKAI_VERSION": "0.9.0",
+        "ADMIN_USERNAME": "admin",
+        "ADMIN_PASSWORD": "${GENERATED_PWD}",
+        "JWT_SECRET": "${GENERATED_SECRET}",
+        "SHARE_SECRET": "${GENERATED_HASH}",
+        "PUBLIC_BASE_URL": "${APP_URL}",
+        "TRUST_PROXY": "true"
+      }
+    },
+    "postLaunchNote": "Serangkai is running!\n\nWeb UI: ${APP_URL}\n\n- **Username**: ${ADMIN_USERNAME}\n- **Password**: ${ADMIN_PASSWORD}\n\nConnect agents from the Agents page using the setup prompt and scoped tokens.\nAll data (SQLite plus uploaded files) lives in the `serangkai-data` volume.\n\n> To upgrade, change `SERANGKAI_VERSION` and redeploy. Changing `JWT_SECRET`\n> signs every browser out; changing `SHARE_SECRET` breaks unlisted links.\n",
+    "createdAt": "2026-12-23T16:52:29+07:00",
+    "updatedAt": "2026-12-23T16:52:29+07:00"
+  },
+  {
     "id": "sitewatcher",
     "name": "SiteWatcher",
     "intro": "Self-hosted website monitoring with public status pages.",
