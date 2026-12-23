@@ -2,6 +2,7 @@ id: pterodactyl
 name: Pterodactyl
 intro: Open-source game server management panel built for performance, security, and extensibility using Docker containers.
 logo: logo.svg
+experimental: true
 tags:
   - devops
   - game-hosting
@@ -18,9 +19,9 @@ app:
   dockerComposeFile: docker-compose.yml
   postStartCmd: bash ./create-admin.sh
   env:
-    # create-admin.sh waits for the first-start migrations before creating the admin
+    # create-admin.sh runs the first-start migrations before creating the admin
     POST_START_TIMEOUT: "300"
-    PTERODACTYL_PANEL_VERSION: "v1.15.3"
+    PTERODACTYL_PANEL_VERSION: "v2.0.0"
     PTERODACTYL_WINGS_VERSION: "v1.13.6"
     PORT: "3000"
     APP_TIMEZONE: "UTC"
@@ -55,3 +56,6 @@ description: |
   to maximize security and stability. The web-based interface provides real-time
   WebSocket consoles, role-based user access, a robust API, and SFTP file management.
   Designed for both hobbyists and enterprises, it supports Minecraft, CS:GO, Rust, ARK, and more.
+
+  Experimental: this template runs Pterodactyl Panel 2.0 in Docker, which is new.
+  Verify the deployment on your own server before relying on it.
