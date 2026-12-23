@@ -32,21 +32,7 @@ app:
     SMTP_EMAIL_FROM: "email@example.com"
     SMTP_USE_SSL: "False"
     SMTP_USE_TLS: "True"
-    ZULIP_IMAGE: "ghcr.io/zulip/zulip-server"
-    ZULIP_VERSION: "13.5-0"
-    ZULIP_GIT_REF: "13.5"
-    ZULIP_LEGACY_ENV: ""
-    DOCKER_COMPOSE_WAIT_TIMEOUT: 480
-    # "/" returns 404 until the first organization is created
-    APP_HEALTHCHECK_PATH: "/health"
+    ZULIP_VERSION: "11.6-0"
+    ZULIP_GIT_REF: "11.6"
     PORT: "8080"
     SECRET_KEY: ${GENERATED_HASH}
-postLaunchNote: |
-  Zulip is running, but ${APP_URL} shows a "No organization found" (404) page until you create
-  your organization. You need a one-time link for that:
-
-  1. Open a terminal on the server and go to the directory with the deployed Compose file.
-  2. Run `docker compose exec -u zulip zulip /home/zulip/deployments/current/manage.py generate_realm_creation_link`
-  3. Open the printed link in your browser within 7 days and create the organization. You become its owner.
-
-  To send invitations and notifications by email, set the `SMTP_*` environment variables and redeploy.
