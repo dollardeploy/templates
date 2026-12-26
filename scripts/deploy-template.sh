@@ -12,7 +12,8 @@
 #
 # Exits non-zero when the launch, build or deploy fails. ddc prints the error
 # to stderr, so it lands in the job log as-is. Every app created on the test
-# host during this run is removed on exit, on success and on failure.
+# host during this run is removed on exit with its Docker volumes, on success
+# and on failure.
 set -euo pipefail
 
 template_id="${1:-}"
@@ -54,7 +55,12 @@ cleanup() {
 
   new_apps="$(comm -13 <(echo "$apps_before") <(echo "$apps_after"))"
   for app_id in $new_apps; do
-    echo "Removing test app $app_id ($template_id)..."
+    echo "Removing test app $app_id ($template_id) and its Docker volumes..."
+    # The removal task reads this from the app env, so no redeploy is needed.
+    # Without it the volumes stay, and the next test starts on the old data.
+    if ! ddc app env set "$app_id" DOCKER_REMOVE_VOLUMES=1; then
+      echo "::warning::Could not set DOCKER_REMOVE_VOLUMES on test app $app_id ($template_id); its Docker volumes stay on host $host_id. Remove them manually."
+    fi
     if ! ddc app remove "$app_id" --yes --timeout "$timeout_ms"; then
       echo "::warning::Failed to remove test app $app_id ($template_id) from host $host_id. Remove it manually."
     fi
