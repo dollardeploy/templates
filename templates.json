@@ -181,6 +181,54 @@
     "updatedAt": "2026-11-24T09:37:08+02:00"
   },
   {
+    "id": "bifrost",
+    "name": "Bifrost",
+    "intro": "Open source AI gateway: one OpenAI-compatible API for 23+ providers, with failover, virtual keys, budgets and MCP.",
+    "logo": "https://cdn.jsdelivr.net/gh/dollardeploy/templates@d3c1fab24bece0efb273dc683df3b66670f2237c/bifrost/logo.png",
+    "tags": [
+      "ai",
+      "llm",
+      "gateway",
+      "mcp",
+      "oss"
+    ],
+    "deployTime": "~3 minutes",
+    "description": "Bifrost by Maxim is an open source AI gateway written in Go. Point your apps\nand agents at one OpenAI-compatible endpoint and route to OpenAI, Anthropic,\nAWS Bedrock, Google Vertex, Azure, Groq, Mistral, Ollama and more.\n\nGet automatic failover and load balancing between providers and keys, virtual\nkeys with budgets and rate limits, an MCP gateway, and request logs in the\ndashboard. Traces can be sent to Langfuse, which is also available as a\nDollarDeploy template.\n\nThis template runs the Bifrost gateway with PostgreSQL (configuration and\nrequest logs). The dashboard is password protected and every inference request\nneeds a virtual key. Data is persisted in Docker volumes.\n",
+    "requirements": {
+      "memory": 2048,
+      "cpu": 1,
+      "storage": 20
+    },
+    "services": [
+      "docker"
+    ],
+    "app": {
+      "type": "docker-compose",
+      "repositoryUrl": "https://github.com/dollardeploy/templates",
+      "sourcePath": "bifrost",
+      "sourceBranch": "main",
+      "dockerComposeFile": "docker-compose.yml",
+      "mainPort": 8080,
+      "env": {
+        "PORT": "8080",
+        "BIFROST_IMAGE_TAG": "v2.9.2",
+        "POSTGRES_IMAGE_TAG": "17",
+        "BIFROST_URL": "${APP_URL}",
+        "BIFROST_ADMIN_USERNAME": "admin",
+        "BIFROST_ADMIN_PASSWORD": "Bf1-${GENERATED_HASH}",
+        "BIFROST_ENCRYPTION_KEY": "${GENERATED_SECRET}",
+        "BIFROST_SETUP_TOKEN": "setup${GENERATED_HASH}",
+        "BIFROST_POSTGRES_PASSWORD": "pg${GENERATED_HASH}",
+        "APP_HEALTHCHECK_PATH": "/health",
+        "APP_READY_TIMEOUT": 300,
+        "DOCKER_COMPOSE_WAIT_TIMEOUT": 300
+      }
+    },
+    "postLaunchNote": "Open the app URL and sign in as `admin` with the password from the\n`BIFROST_ADMIN_PASSWORD` environment variable. To change the password, edit\nthat variable and redeploy.\n\nAdd a provider key in the dashboard, create a virtual key, then use\n`${APP_URL}/v1` as the OpenAI-compatible base URL with the virtual key as the\nAPI key.\n\nTo send traces to Langfuse, set `LANGFUSE_OTEL_URL` to\n`https://<langfuse-url>/api/public/otel/v1/traces` and `LANGFUSE_AUTH` to\n`Basic <base64 of public-key:secret-key>`, then redeploy.\n\n> To upgrade, change `BIFROST_IMAGE_TAG` and redeploy. Do not change\n> `BIFROST_ENCRYPTION_KEY` or `BIFROST_POSTGRES_PASSWORD` after the first launch.\n",
+    "createdAt": "2026-12-27T14:25:51+02:00",
+    "updatedAt": "2026-12-27T14:25:51+02:00"
+  },
+  {
     "id": "boilerplate-bun",
     "name": "Bun Boilerplate",
     "intro": "A minimal Bun web server boilerplate.",
