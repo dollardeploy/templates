@@ -1,0 +1,52 @@
+# Bifrost AI gateway (https://github.com/maximhq/bifrost) with PostgreSQL for
+# configuration and request logs.
+#
+# Only the gateway is published, on 127.0.0.1:${PORT}, so DollarDeploy's
+# reverse proxy terminates TLS. Postgres stays on the private compose network.
+#
+# Upgrade by changing BIFROST_IMAGE_TAG in the app environment and redeploying.
+# The whole app environment reaches the gateway via .env, so provider keys and
+# other secrets can be referenced in the dashboard as env.VARIABLE_NAME.
+
+services:
+  bifrost:
+    image: docker.io/maximhq/bifrost:${BIFROST_IMAGE_TAG:-v2.9.2}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8080"
+      APP_DIR: /app/data
+    ports:
+      - 127.0.0.1:${PORT:-8080}:8080
+    volumes:
+      - bifrost-data:/app/data
+      - ./config.json:/app/data/config.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  postgres:
+    image: docker.io/postgres:${POSTGRES_IMAGE_TAG:-17}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bifrost
+      POSTGRES_PASSWORD: ${BIFROST_POSTGRES_PASSWORD:-bifrost}
+      POSTGRES_DB: bifrost
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bifrost -d bifrost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  bifrost-data:
+  postgres-data:
