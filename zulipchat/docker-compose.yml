@@ -48,7 +48,7 @@ services:
     volumes:
       - "redis:/data:rw"
   zulip:
-    image: "zulip/docker-zulip:${ZULIP_VERSION:-10.4-0}"
+    image: "${ZULIP_IMAGE:-zulip/docker-zulip}:${ZULIP_VERSION:-10.4-0}"
     restart: unless-stopped
     build:
       context: .
@@ -64,11 +64,16 @@ services:
       ## See https://github.com/zulip/docker-zulip#configuration for
       ## details on this section and how to discover the many
       ## additional settings that are supported here.
-      DB_HOST: "database"
-      DB_HOST_PORT: "5432"
-      DB_USER: "zulip"
-      SSL_CERTIFICATE_GENERATION: "self-signed"
-      DISABLE_HTTPS: "True"
+      ##
+      ## Only the legacy zulip/docker-zulip image (11.x and older) uses these
+      ## five variables, the new image exits at startup if any is non-empty.
+      ## Keep the single "-": an empty ZULIP_LEGACY_ENV must stay empty.
+      DB_HOST: "${ZULIP_LEGACY_ENV-database}"
+      DB_HOST_PORT: "${ZULIP_LEGACY_ENV-5432}"
+      DB_USER: "${ZULIP_LEGACY_ENV-zulip}"
+      SSL_CERTIFICATE_GENERATION: "${ZULIP_LEGACY_ENV-self-signed}"
+      DISABLE_HTTPS: "${ZULIP_LEGACY_ENV-True}"
+      SETTING_REMOTE_POSTGRES_HOST: "database"
       SETTING_MEMCACHED_LOCATION: "memcached:11211"
       SETTING_RABBITMQ_HOST: "rabbitmq"
       SETTING_REDIS_HOST: "redis"
