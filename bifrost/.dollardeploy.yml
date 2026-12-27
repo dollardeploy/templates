@@ -1,0 +1,65 @@
+id: bifrost
+name: Bifrost
+intro: "Open source AI gateway: one OpenAI-compatible API for 23+ providers, with failover, virtual keys, budgets and MCP."
+logo: logo.png
+tags:
+  - ai
+  - llm
+  - gateway
+  - mcp
+  - oss
+deployTime: ~3 minutes
+description: |
+  Bifrost by Maxim is an open source AI gateway written in Go. Point your apps
+  and agents at one OpenAI-compatible endpoint and route to OpenAI, Anthropic,
+  AWS Bedrock, Google Vertex, Azure, Groq, Mistral, Ollama and more.
+
+  Get automatic failover and load balancing between providers and keys, virtual
+  keys with budgets and rate limits, an MCP gateway, and request logs in the
+  dashboard. Traces can be sent to Langfuse, which is also available as a
+  DollarDeploy template.
+
+  This template runs the Bifrost gateway with PostgreSQL (configuration and
+  request logs). The dashboard is password protected and every inference request
+  needs a virtual key. Data is persisted in Docker volumes.
+requirements:
+  memory: 2048
+  cpu: 1
+  storage: 20
+services:
+  - docker
+app:
+  type: docker-compose
+  repositoryUrl: https://github.com/dollardeploy/templates
+  sourcePath: bifrost
+  sourceBranch: main
+  dockerComposeFile: docker-compose.yml
+  mainPort: 8080
+  env:
+    PORT: "8080"
+    BIFROST_IMAGE_TAG: "v2.9.2"
+    POSTGRES_IMAGE_TAG: "17"
+    BIFROST_URL: "${APP_URL}"
+    BIFROST_ADMIN_USERNAME: "admin"
+    BIFROST_ADMIN_PASSWORD: "Bf1-${GENERATED_HASH}"
+    BIFROST_ENCRYPTION_KEY: "${GENERATED_SECRET}"
+    BIFROST_SETUP_TOKEN: "setup${GENERATED_HASH}"
+    BIFROST_POSTGRES_PASSWORD: "pg${GENERATED_HASH}"
+    APP_HEALTHCHECK_PATH: "/health"
+    APP_READY_TIMEOUT: 300
+    DOCKER_COMPOSE_WAIT_TIMEOUT: 300
+postLaunchNote: |
+  Open the app URL and sign in as `admin` with the password from the
+  `BIFROST_ADMIN_PASSWORD` environment variable. To change the password, edit
+  that variable and redeploy.
+
+  Add a provider key in the dashboard, create a virtual key, then use
+  `${APP_URL}/v1` as the OpenAI-compatible base URL with the virtual key as the
+  API key.
+
+  To send traces to Langfuse, set `LANGFUSE_OTEL_URL` to
+  `https://<langfuse-url>/api/public/otel/v1/traces` and `LANGFUSE_AUTH` to
+  `Basic <base64 of public-key:secret-key>`, then redeploy.
+
+  > To upgrade, change `BIFROST_IMAGE_TAG` and redeploy. Do not change
+  > `BIFROST_ENCRYPTION_KEY` or `BIFROST_POSTGRES_PASSWORD` after the first launch.
