@@ -2285,7 +2285,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "mainPort": 8080,
       "env": {
-        "NTFY_VERSION": "v2.38.4",
+        "NTFY_VERSION": "v2.39.0",
         "PORT": "8080",
         "AUTH_DEFAULT_ACCESS": "read-write",
         "APP_HEALTHCHECK_PATH": "/v1/health",
@@ -2293,7 +2293,7 @@
       }
     },
     "createdAt": "2026-07-16T05:09:22+03:00",
-    "updatedAt": "2026-12-08T23:03:18-08:00"
+    "updatedAt": "2026-12-28T09:01:42+02:00"
   },
   {
     "id": "openagi",
