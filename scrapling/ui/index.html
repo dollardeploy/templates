@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Scrapling API</title>
+    <link rel="icon" href="/ui/logo.png">
+    <link rel="stylesheet" href="/ui/style.css">
+    <script src="/ui/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/ui/logo.png" alt="" width="40" height="40">
+        <div>
+          <h1>Scrapling API</h1>
+          <p>Try the API in the browser. <a href="https://github.com/dollardeploy/templates/tree/main/scrapling">API docs</a></p>
+        </div>
+      </header>
+
+      <form id="quick" method="post">
+        <div class="field">
+          <label for="url">Page address</label>
+          <input id="url" type="text" inputmode="url" placeholder="https://example.com" autocomplete="url" autocapitalize="none" spellcheck="false" required autofocus>
+        </div>
+        <div class="field">
+          <label for="token">API token</label>
+          <input id="token" type="password" autocomplete="off" aria-describedby="token-hint" required>
+        </div>
+        <button type="submit">Capture</button>
+        <button type="button" id="customize" class="secondary">Customize</button>
+      </form>
+      <p id="token-hint" class="hint">The token is <code>API_TOKEN</code> in the app environment variables. It is kept in this browser tab only, captures are kept in this browser.</p>
+
+      <div class="toolbar">
+        <button type="button" id="import" class="secondary">Import test pages</button>
+        <button type="button" id="run-all" class="secondary" hidden></button>
+      </div>
+      <p id="status" role="status"></p>
+      <ul id="captures" aria-label="Captures"></ul>
+    </main>
+
+    <template id="card">
+      <li class="card">
+        <div class="preview">
+          <a class="image-link" target="_blank" rel="noopener"><img alt=""></a>
+          <p class="note"></p>
+        </div>
+        <a class="address" target="_blank" rel="noopener noreferrer"></a>
+        <p class="title"></p>
+        <p class="excerpt"></p>
+        <div class="actions">
+          <button type="button" data-action="run"></button>
+          <button type="button" data-action="edit" class="secondary">Settings</button>
+          <button type="button" data-action="article" class="secondary">Article</button>
+          <button type="button" data-action="data" class="secondary">Data</button>
+          <button type="button" data-action="json" class="secondary">JSON</button>
+          <button type="button" data-action="delete" class="secondary">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <h2 id="viewer-title"></h2>
+      <pre id="viewer-text" tabindex="0"></pre>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Capture settings</h2>
+      <form id="settings-form" method="dialog">
+        <label for="settings-url">Page address</label>
+        <input id="settings-url" name="url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" required>
+        <fieldset>
+          <legend>Result</legend>
+          <label><input type="radio" name="mode" value="screenshot"> Screenshot</label>
+          <label><input type="radio" name="mode" value="pdf"> PDF</label>
+          <label><input type="radio" name="mode" value="scrape"> Text and data</label>
+        </fieldset>
+        <label for="settings-selectors">CSS selectors, one per line as name = selector</label>
+        <textarea id="settings-selectors" name="selectors" rows="3" spellcheck="false" placeholder="links = a::attr(href)"></textarea>
+        <label for="settings-device">Device</label>
+        <input id="settings-device" name="device" type="text" placeholder="iPhone 13" spellcheck="false">
+        <label for="settings-wait">Page wait, milliseconds</label>
+        <input id="settings-wait" name="pageWait" type="number" min="0" max="30000" step="any" placeholder="3000">
+        <label for="settings-click">Click this CSS selector first</label>
+        <input id="settings-click" name="click" type="text" placeholder="#accept" spellcheck="false">
+        <label class="check"><input name="clickWait" type="checkbox"> Wait for requests after the click</label>
+        <label for="settings-proxy">Proxy address, or default to use PROXY_URL</label>
+        <input id="settings-proxy" name="proxy" type="text" autocomplete="off" spellcheck="false">
+        <p id="settings-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button type="submit">Capture</button>
+          <button type="button" id="settings-cancel" class="secondary">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

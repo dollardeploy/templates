@@ -1,0 +1,14 @@
+[
+  { "url": "https://example.com" },
+  { "url": "https://quotes.toscrape.com", "options": { "selectors": { "quotes": ".quote .text::text", "authors": ".author::text" } } },
+  { "url": "https://books.toscrape.com", "mode": "scrape", "options": { "selectors": { "titles": "h3 a::attr(title)", "prices": ".price_color::text" } } },
+  { "url": "https://news.ycombinator.com", "options": { "selectors": { "stories": ".titleline > a::text" } } },
+  { "url": "https://en.wikipedia.org/wiki/Web_scraping", "options": { "device": "iPhone 13" } },
+  { "url": "https://www.rfc-editor.org/rfc/rfc9110.html", "mode": "pdf" },
+  { "url": "https://github.com" },
+  { "url": "https://www.youtube.com" },
+  { "url": "https://techcrunch.com" },
+  { "url": "https://infosimples.github.io/detect-headless/" },
+  { "url": "https://bot.sannysoft.com" },
+  { "url": "https://deviceandbrowserinfo.com/info_device" }
+]

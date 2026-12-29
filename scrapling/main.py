@@ -39,6 +39,14 @@ FILES_TTL_SECONDS = float(os.environ.get("FILES_TTL_HOURS") or 24) * 3600
 MAX_CONCURRENCY = int(os.environ.get("MAX_CONCURRENCY") or 2)
 REQUEST_TIMEOUT = float(os.environ.get("REQUEST_TIMEOUT") or 120)
 MAX_BODY_BYTES = 10 * 1024 * 1024
+UI_FILES = {"app.js", "style.css", "events.json"}
+UI_HEADERS = {
+    "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+    "connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-cache",
+}
 FILE_NAME = re.compile(r"^[A-Za-z0-9_-]{32}\.(png|pdf)$")
 
 
@@ -155,15 +163,28 @@ async def get_file(request: Request) -> Response:
     return FileResponse(path, headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, max-age=3600"})
 
 
-async def index(_: Request) -> Response:
+async def index(request: Request) -> Response:
+    # Browsers get the form, API clients the description
+    if "text/html" in request.headers.get("accept", ""):
+        return FileResponse(BASE / "ui" / "index.html", headers={**UI_HEADERS, "Vary": "Accept"})
     return JSONResponse(
         {
             "name": "Scrapling API",
             "endpoints": ["POST /screenshot", "POST /scrape"],
             "auth": "X-Auth-Token: <API_TOKEN>",
             "docs": "https://github.com/dollardeploy/templates/tree/main/scrapling",
-        }
+        },
+        headers={"Vary": "Accept"},
     )
+
+
+async def ui_file(request: Request) -> Response:
+    name = request.path_params["name"]
+    if name == "logo.png":
+        return FileResponse(BASE / name, headers=UI_HEADERS)
+    if name not in UI_FILES:
+        return error("Not found", 404)
+    return FileResponse(BASE / "ui" / name, headers=UI_HEADERS)
 
 
 async def health(_: Request) -> Response:
@@ -173,6 +194,7 @@ async def health(_: Request) -> Response:
 app = Starlette(
     routes=[
         Route("/", index),
+        Route("/ui/{name}", ui_file),
         Route("/health", health),
         Route("/screenshot", screenshot, methods=["POST"]),
         Route("/scrape", scrape, methods=["POST"]),

@@ -21,6 +21,7 @@ description: |
   - Pages open in Chromium through Scrapling's stealth fetcher, with ad blocking,
     device emulation, clicks and your own proxy
   - Every capture needs the API token created for your app
+  - A start page to try the API in the browser, with a set of test pages
   - Pages cannot reach private addresses, such as databases on your server
 
   Runs natively on your server, Python packages are installed with uv.
@@ -52,7 +53,7 @@ app:
     FILES_TTL_HOURS: 24
     PROXY_URL: ""
 postLaunchNote: |
-  The API is running at **${APP_URL}**. Your token is `API_TOKEN` in the app environment variables.
+  Open **${APP_URL}** to try it in the browser, or call the API. Your token is `API_TOKEN` in the app environment variables.
 
   ```bash
   curl ${APP_URL}/screenshot \
