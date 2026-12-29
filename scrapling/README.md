@@ -83,6 +83,15 @@ A page which fails to open still returns HTTP 200: check `statusCode` in the res
 | 500         | Capture failed                     |
 | 504         | No result within `REQUEST_TIMEOUT` |
 
+## Bot protection
+
+Some sites refuse the page with status 403, and `message` names the protection when it is Cloudflare or DataDome. They score the IP address, and addresses of hosting providers have a bad score, so a page can open on your computer and be blocked on the server.
+
+- `"solveCloudflare": true` can pass Cloudflare checks. It takes up to a minute and can still fail from a server address.
+- `"proxy": "default"` with `PROXY_URL` set to a residential proxy helps the most. DataDome has no solver, a proxy is the only option.
+
+Check that the terms of the site allow scraping.
+
 ## Settings
 
 | Variable          | Default   | Description                                            |

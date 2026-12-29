@@ -17,7 +17,7 @@ from patchright.async_api import Error as BrowserError  # noqa: E402
 from starlette.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from capture import BROWSER_ARGS, CaptureRequest, apply_domain_options, validate  # noqa: E402
+from capture import BROWSER_ARGS, CaptureRequest, apply_domain_options, describe_bot_check, validate  # noqa: E402
 from guard import is_public_ip  # noqa: E402
 
 PAGE = """<!doctype html><html lang="en"><head><title>Hello</title>
@@ -162,6 +162,20 @@ def test_private_ip(ip):
 @pytest.mark.parametrize("ip", ["1.1.1.1", "93.184.216.34", "2606:4700:4700::1111", "::ffff:1.1.1.1"])
 def test_public_ip(ip):
     assert is_public_ip(ip)
+
+
+@pytest.mark.parametrize(
+    "headers, message",
+    [
+        ({"server": "cloudflare", "cf-mitigated": "challenge"}, "Cloudflare"),
+        ({"server": "DataDome"}, "DataDome"),
+        ({"server": "cloudflare"}, None),
+        ({}, None),
+    ],
+)
+def test_bot_check_is_named(headers, message):
+    result = describe_bot_check(headers)
+    assert message in result if message else result is None
 
 
 def test_domain_options():

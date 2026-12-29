@@ -237,6 +237,7 @@ const openSettings = ({ id = "", url = "", mode = "screenshot", options = {} }) 
   form.click.value = options.clickAndWaitForRequest ?? options.click ?? "";
   form.clickWait.checked = Boolean(options.clickAndWaitForRequest);
   form.proxy.value = options.proxy ?? "";
+  form.solveCloudflare.checked = Boolean(options.solveCloudflare);
   element("settings-error").textContent = "";
   element("settings").showModal();
 };
@@ -252,7 +253,8 @@ const readSettings = form => {
       device: text("device"),
       pageWait: text("pageWait") && Math.round(Number(text("pageWait"))),
       [form.clickWait.checked ? "clickAndWaitForRequest" : "click"]: text("click"),
-      proxy: text("proxy")
+      proxy: text("proxy"),
+      solveCloudflare: form.solveCloudflare.checked || undefined
     }
   };
 };

@@ -24,6 +24,9 @@ description: |
   - A start page to try the API in the browser, with a set of test pages
   - Pages cannot reach private addresses, such as databases on your server
 
+  Sites with strict bot protection, such as Cloudflare or DataDome, often block
+  server addresses. Set `PROXY_URL` to a residential proxy for them.
+
   Runs natively on your server, Python packages are installed with uv.
   Only scrape websites when you are allowed to.
 
