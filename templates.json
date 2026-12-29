@@ -2963,7 +2963,7 @@
       "oss"
     ],
     "deployTime": "~4 minutes",
-    "description": "A private HTTP API built on Scrapling, the open-source Python web scraping\nframework. Send a URL, get back a full-page screenshot or PDF, the article as\nMarkdown, page metadata and any data you pick with CSS selectors.\n\n- `POST /screenshot`: PNG or PDF of a page or of your own HTML\n- `POST /scrape`: the same data without an image\n- Pages open in Chromium through Scrapling's stealth fetcher, with ad blocking,\n  device emulation, clicks and your own proxy\n- Every capture needs the API token created for your app\n- A start page to try the API in the browser, with a set of test pages\n- Pages cannot reach private addresses, such as databases on your server\n\nRuns natively on your server, Python packages are installed with uv.\nOnly scrape websites when you are allowed to.\n\nLicense: BSD-3-Clause. Source: https://github.com/D4Vinci/Scrapling\n",
+    "description": "A private HTTP API built on Scrapling, the open-source Python web scraping\nframework. Send a URL, get back a full-page screenshot or PDF, the article as\nMarkdown, page metadata and any data you pick with CSS selectors.\n\n- `POST /screenshot`: PNG or PDF of a page or of your own HTML\n- `POST /scrape`: the same data without an image\n- Pages open in Chromium through Scrapling's stealth fetcher, with ad blocking,\n  device emulation, clicks and your own proxy\n- Every capture needs the API token created for your app\n- A start page to try the API in the browser, with a set of test pages\n- Pages cannot reach private addresses, such as databases on your server\n\nSites with strict bot protection, such as Cloudflare or DataDome, often block\nserver addresses. Set `PROXY_URL` to a residential proxy for them.\n\nRuns natively on your server, Python packages are installed with uv.\nOnly scrape websites when you are allowed to.\n\nLicense: BSD-3-Clause. Source: https://github.com/D4Vinci/Scrapling\n",
     "requirements": {
       "memory": 2048,
       "cpu": 2,
@@ -2991,7 +2991,7 @@
     },
     "postLaunchNote": "Open **${APP_URL}** to try it in the browser, or call the API. Your token is `API_TOKEN` in the app environment variables.\n\n```bash\ncurl ${APP_URL}/screenshot \\\n  -H \"X-Auth-Token: $API_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"url\": \"https://example.com\"}'\n```\n\n`screenshotUrl` in the response opens without the token and works for 24 hours.\nChange `FILES_TTL_HOURS` to keep files longer.\n\nAll options: https://github.com/dollardeploy/templates/tree/main/scrapling\n",
     "createdAt": "2026-12-29T17:27:49+02:00",
-    "updatedAt": "2026-12-29T18:16:34+02:00"
+    "updatedAt": "2026-12-29T21:58:48+02:00"
   },
   {
     "id": "serangkai",
