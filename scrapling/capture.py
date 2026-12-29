@@ -73,6 +73,7 @@ class CaptureRequest(msgspec.Struct, rename="camel", omit_defaults=True):
 class Capture:
     url: str
     status: int | None = None
+    headers: dict[str, str] = field(default_factory=dict)
     title: str | None = None
     browser: str | None = None
     article: dict[str, Any] | None = None
@@ -80,6 +81,15 @@ class Capture:
     data: dict[str, list[str]] = field(default_factory=dict)
     file: bytes | None = None
     error: str | None = None
+
+
+def describe_bot_check(headers: dict[str, str]) -> str | None:
+    """Names the bot protection which refused the page, None when the site itself answered."""
+    if headers.get("cf-mitigated") == "challenge":
+        return "Blocked by a Cloudflare check, try solveCloudflare or a residential proxy"
+    if headers.get("server", "").lower() == "datadome":
+        return "Blocked by DataDome bot protection, try a residential proxy"
+    return None
 
 
 def apply_domain_options(request: CaptureRequest) -> CaptureRequest:
@@ -194,6 +204,7 @@ async def _setup_page(page: Page, request: CaptureRequest, result: Capture) -> N
     def on_response(response: Any) -> None:
         if response.request.is_navigation_request() and response.frame == page.main_frame:
             result.status = response.status
+            result.headers = response.headers
 
     page.on("response", on_response)
 
@@ -223,6 +234,7 @@ async def _run_actions(
         return
     result.url = page.url if request.url else ""
     if result.status is not None and result.status > 399:
+        result.error = describe_bot_check(result.headers)
         return
 
     await _click(page, request)
