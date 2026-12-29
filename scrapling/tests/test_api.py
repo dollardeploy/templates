@@ -6,6 +6,7 @@ import threading
 import time
 from pathlib import Path
 
+import msgspec
 import pytest
 
 TOKEN = "test-token-0123456789"
@@ -16,7 +17,7 @@ from patchright.async_api import Error as BrowserError  # noqa: E402
 from starlette.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from capture import BROWSER_ARGS, CaptureRequest, apply_domain_options  # noqa: E402
+from capture import BROWSER_ARGS, CaptureRequest, apply_domain_options, validate  # noqa: E402
 from guard import is_public_ip  # noqa: E402
 
 PAGE = """<!doctype html><html lang="en"><head><title>Hello</title>
@@ -123,6 +124,26 @@ def test_bad_request(client, options):
     response = post(client, "/scrape", **options)
     assert response.status_code == 400, response.text
     assert response.json()["statusCode"] == 400
+
+
+def test_index_is_a_form_in_browsers(client):
+    page = client.get("/", headers={"Accept": "text/html,*/*;q=0.8"})
+    assert (page.status_code, page.headers["content-type"]) == (200, "text/html; charset=utf-8")
+    assert "script-src 'self'" in page.headers["content-security-policy"]
+    assert TOKEN not in page.text
+    assert client.get("/").json()["name"] == "Scrapling API"
+
+
+@pytest.mark.parametrize("name, status", [("app.js", 200), ("style.css", 200), ("logo.png", 200), ("events.json", 200), ("main.py", 404)])
+def test_ui_files(client, name, status):
+    assert client.get(f"/ui/{name}").status_code == status
+
+
+def test_events_are_valid_requests(client):
+    for event in client.get("/ui/events.json").json():
+        assert event.get("mode", "screenshot") in ("screenshot", "pdf", "scrape")
+        request = msgspec.convert({"url": event["url"], **event.get("options", {})}, CaptureRequest)
+        validate(request, main.app.state.devices)
 
 
 def test_public_health(client):

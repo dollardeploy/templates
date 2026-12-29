@@ -4,6 +4,8 @@ HTTP API for [Scrapling](https://github.com/D4Vinci/Scrapling): screenshots, PDF
 
 ## Usage
 
+Open the app in a browser to try it: capture a page as a screenshot, a PDF, or text and data, change its settings and run it again. "Import test pages" adds the pages from [`ui/events.json`](./ui/events.json), including bot detection checks. Captures are kept in the browser, the token in the browser tab only.
+
 Every capture needs the `API_TOKEN` from the app environment, as `X-Auth-Token: <token>` or `Authorization: Bearer <token>`.
 
 ```bash
@@ -41,6 +43,7 @@ The values are returned in `data`, as a list for each selector.
 | `POST /screenshot`  | yes   | PNG or PDF in `screenshotUrl`, plus everything from `/scrape`          |
 | `POST /scrape`      | yes   | `title`, `article`, `metadata` and `data`                              |
 | `GET /files/<name>` | no    | A captured file. Names are random, files expire after `FILES_TTL_HOURS` |
+| `GET /`             | no    | Start page in a browser, a short description for API clients           |
 | `GET /health`       | no    | Health check                                                           |
 
 ## Options
