@@ -1,0 +1,18 @@
+[project]
+name = "scrapling-api"
+version = "0.1.0"
+description = "Token-protected HTTP API for Scrapling: screenshots, PDFs, articles and scraped data"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "scrapling[rag]==0.5.4",
+    "starlette",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+# A runnable app, not an installable library.
+package = false
