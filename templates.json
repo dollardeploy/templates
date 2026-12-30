@@ -3986,7 +3986,7 @@
     "app": {
       "type": "react",
       "repositoryUrl": "https://github.com/requarks/wiki-v2",
-      "sourceBranch": "v2.5.317",
+      "sourceBranch": "v2.5.318",
       "buildScript": "build",
       "startScript": "start",
       "preStartCmd": "node -e \"const fs = require('fs'); const package = require('./package.json'); package.dev = false; fs.writeFileSync('./package.json', JSON.stringify(package, null, 2));\"",
@@ -4009,7 +4009,7 @@
       "postgres"
     ],
     "createdAt": "2025-05-06T15:16:20+03:00",
-    "updatedAt": "2026-12-27T09:23:14+02:00"
+    "updatedAt": "2026-12-30T15:06:41+02:00"
   },
   {
     "id": "wordpress",
