@@ -475,13 +475,13 @@
         "REDIS_PASSWORD": "${GENERATED_PWD}",
         "SECRET_KEY_BASE": "${GENERATED_HASH}",
         "PORT": "3000",
-        "CHATWOOT_VERSION": "v4.20.3-ce",
+        "CHATWOOT_VERSION": "v4.21.0-ce",
         "VIPS_BLOCK_UNTRUSTED": "1",
         "PRE_START_TIMEOUT": "300"
       }
     },
     "createdAt": "2024-11-24T13:32:15+02:00",
-    "updatedAt": "2026-12-12T23:12:25-08:00"
+    "updatedAt": "2026-12-30T15:45:45+02:00"
   },
   {
     "id": "chatwoot3",
