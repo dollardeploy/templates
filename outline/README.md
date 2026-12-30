@@ -11,7 +11,7 @@ The fastest knowledge base for growing teams. Beautiful, realtime collaborative,
 
 ## Versions
 
-New launches use `IMAGE_TAG=1.14.1` and `POSTGRES_VERSION=17.10`. Apps launched earlier keep the `IMAGE_TAG` they were launched with, and Postgres stays on `latest` while `POSTGRES_VERSION` is unset.
+New launches use `IMAGE_TAG=1.14.1` and `POSTGRES_VERSION=17.12`. Apps launched earlier keep the `IMAGE_TAG` they were launched with, and Postgres stays on `latest` while `POSTGRES_VERSION` is unset.
 
 ## Upgrading an existing app
 
@@ -31,3 +31,10 @@ Set `PROXY_MAX_IPS_COUNT` when you upgrade to 1.14.0 or newer. It is the number 
 ### Postgres
 
 PostgreSQL 18+ images store data under `/var/lib/postgresql/18/docker` and refuse to start with the `/var/lib/postgresql/data` mount this template uses ([docker-library/postgres#1259](https://github.com/docker-library/postgres/pull/1259)). Keep `POSTGRES_VERSION` on a 17.x tag. If your app has no `POSTGRES_VERSION` set and Postgres fails to start after a redeploy, set `POSTGRES_VERSION` to the major version your data was created with (check `PG_VERSION` in the volume) and redeploy.
+
+Postgres 17.11 and 17.12 fix security problems, but an app launched with an older `POSTGRES_VERSION` keeps it until you change it. To update from an older 17.x:
+
+1. Back up the `database-data` volume.
+2. Set `POSTGRES_VERSION=17.12` and redeploy. No dump/restore is needed within 17.x.
+3. If search misses documents or returns wrong results, run `REINDEX DATABASE outline;` in the `postgres` service (`psql -U user -d outline`). It blocks writes while it runs. See the [17.11](https://www.postgresql.org/docs/17/release-17-11.html) and [17.12](https://www.postgresql.org/docs/17/release-17-12.html) release notes for the affected index types.
+4. If you use incremental backups, take a new full backup after the update.
