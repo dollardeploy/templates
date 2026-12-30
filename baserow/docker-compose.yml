@@ -6,13 +6,13 @@ services:
     environment:
       BASEROW_PUBLIC_URL: $BASEROW_PUBLIC_URL
       # Caddy routes /api/* to the backend only for public URL hosts, this lets the
-      # DollarDeploy health check on 127.0.0.1:3000 reach /api/_health/
-      BASEROW_EXTRA_PUBLIC_URLS: http://127.0.0.1:3000
+      # DollarDeploy health check on 127.0.0.1 and the assigned PORT reach /api/_health/
+      BASEROW_EXTRA_PUBLIC_URLS: http://127.0.0.1:${PORT:-3000}
       SECRET_KEY: $SECRET_KEY
       DATABASE_PASSWORD: postgres
       REDIS_PASSWORD: redis
     ports:
-      - "127.0.0.1:3000:80"
+      - "127.0.0.1:${PORT:-3000}:80"
     volumes:
       - baserow_data:/baserow/data
 volumes:
