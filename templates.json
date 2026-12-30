@@ -747,7 +747,7 @@
       "sourcePath": "crafty-controller",
       "dockerComposeFile": "docker-compose.yml",
       "env": {
-        "CRAFTY_VERSION": "4.11.1",
+        "CRAFTY_VERSION": "4.11.2",
         "PORT": "8443",
         "APP_HEALTHCHECK_ENABLE": "0",
         "DOCKER_COMPOSE_WAIT_TIMEOUT": "300"
@@ -761,7 +761,7 @@
     "postLaunchNote": "Open the panel at **${APP_URL}** (you may need to accept the self-signed cert).\n\nCrafty generates a **random admin password on first boot**. Retrieve it from the\nserver with either:\n\n```\ncat ./docker/config/default-creds.txt\n```\n\nor by checking the container logs (`docker logs crafty`). Log in as **admin**\nand change the password immediately.\n",
     "source": "https://github.com/dollardeploy/templates",
     "createdAt": "2026-06-07T21:02:21+03:00",
-    "updatedAt": "2026-11-19T09:04:01+02:00"
+    "updatedAt": "2026-12-30T21:14:57+02:00"
   },
   {
     "id": "directus",
@@ -2941,12 +2941,12 @@
         "PORT_CONSOLE": 9001,
         "RUSTFS_ACCESS_KEY": "${GENERATED_PWD}",
         "RUSTFS_SECRET_KEY": "${GENERATED_HASH}",
-        "RUSTFS_VERSION": "1.1.0"
+        "RUSTFS_VERSION": "1.0.7"
       }
     },
     "postLaunchNote": "RustFS is ready.\n\nS3 API endpoint: ${APP_URL}\nWeb console:     reachable on the host at 127.0.0.1:${PORT_CONSOLE}\n\nAccess key: `${RUSTFS_ACCESS_KEY}`\nSecret key: `${RUSTFS_SECRET_KEY}`\n\nGet started with the AWS CLI:\n\n```bash\nexport AWS_ACCESS_KEY_ID=${RUSTFS_ACCESS_KEY}\nexport AWS_SECRET_ACCESS_KEY=${RUSTFS_SECRET_KEY}\naws s3api --endpoint-url ${APP_URL} create-bucket --bucket test\necho \"Hello, world!\" | aws s3 --endpoint-url ${APP_URL} cp - s3://test/hello.txt\n```\n",
     "createdAt": "2026-06-26T08:25:24+03:00",
-    "updatedAt": "2026-12-30T21:06:09+02:00"
+    "updatedAt": "2026-12-30T21:14:43+02:00"
   },
   {
     "id": "scrapling",
