@@ -14,6 +14,10 @@
 # to stderr, so it lands in the job log as-is. Every app created on the test
 # host during this run is removed on exit with its Docker volumes, on success
 # and on failure.
+#
+# A template with the postgres service in templates.json gets a new, empty
+# database for each run. The databases (test_<template>_<UTC time>) stay on the
+# host, because ddc cannot drop them: remove old ones by hand now and then.
 set -euo pipefail
 
 template_id="${1:-}"
@@ -69,6 +73,22 @@ cleanup() {
   exit "$exit_code"
 }
 trap cleanup EXIT
+
+# All apps on a host share one Postgres database, and removing an app keeps its
+# tables. The launch prepares the host first: with these variables that step
+# creates the database, points POSTGRES_URL to it, keeps the password and
+# switches POSTGRES_FORCE_INSTALL off again.
+templates_json="$(dirname "$0")/../templates.json"
+uses_postgres="$(jq -r --arg id "$template_id" 'any(.[]; .id == $id and any(.services[]?; . == "postgres"))' "$templates_json")"
+if [ "$uses_postgres" = "true" ]; then
+  # Unquoted in SQL: only lowercase letters, digits and underscores are safe
+  database="$(echo "test_${template_id}_$(date -u +%Y%m%d%H%M%S)" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9\n' '_')"
+  echo "Using new Postgres database $database on host $host_id..."
+  if ! ddc host update "$host_id" --env "POSTGRES_DATABASES=$database" --env POSTGRES_FORCE_INSTALL=1 > /dev/null; then
+    echo "::error::Could not set a new Postgres database on host $host_id, so $template_id was not deployed: it could start on tables of an earlier test."
+    exit 1
+  fi
+fi
 
 echo "Deploying template $template_id to host $host_id..."
 result="$(ddc app deploy --template "$template_id" --hostId "$host_id" --timeout "$timeout_ms" --verbose --json)"
