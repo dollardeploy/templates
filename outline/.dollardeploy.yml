@@ -39,7 +39,7 @@ app:
     GOOGLE_CLIENT_SECRET: ""
     IMAGE_TAG: "1.14.1"
     PROXY_MAX_IPS_COUNT: "1"
-    POSTGRES_VERSION: "17.10"
+    POSTGRES_VERSION: "17.12"
     PGSSLMODE: "disable"
     DOCKER_IMAGE: "docker.getoutline.com/outlinewiki/outline"
 postLaunchNote: |
