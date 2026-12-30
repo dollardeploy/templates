@@ -1407,11 +1407,11 @@
         "INNGEST_SIGNING_KEY": "${GENERATED_SECRET}",
         "INNGEST_ENV": "prod",
         "INNGEST_DEV": 0,
-        "TAG": "v1.56.0"
+        "TAG": "v1.59.0"
       }
     },
     "createdAt": "2025-07-29T16:40:11+03:00",
-    "updatedAt": "2026-12-22T12:21:54+02:00"
+    "updatedAt": "2026-12-30T18:05:21+02:00"
   },
   {
     "id": "kwant",
