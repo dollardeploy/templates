@@ -34,7 +34,7 @@ app:
   mainPort: 3000
   env:
     PORT: "3000"
-    TOKEDEX_IMAGE_TAG: "0.1.1"
+    TOKEDEX_IMAGE_TAG: "0.1.8"
     POSTGRES_IMAGE_TAG: "17"
     REDIS_IMAGE_TAG: "7"
     TOKEDEX_MASTER_KEY: "${GENERATED_SECRET}"
@@ -53,5 +53,5 @@ postLaunchNote: |
   Then create a virtual key and use `${APP_URL}/v1` as the OpenAI-compatible
   base URL in your apps.
 
-  > To upgrade, change `TOKEDEX_IMAGE_TAG` and redeploy. Do not change
-  > `TOKEDEX_POSTGRES_PASSWORD` after the first launch.
+  > To upgrade, back up first, then change `TOKEDEX_IMAGE_TAG` and redeploy.
+  > Do not change `TOKEDEX_POSTGRES_PASSWORD` after the first launch.
