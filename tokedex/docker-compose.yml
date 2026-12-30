@@ -54,6 +54,7 @@ services:
       - TOKEDEX_KEK_DIR=/var/lib/tokedex/kek
       - TOKEDEX_DATABASE_URL=postgres://tokedex:${TOKEDEX_POSTGRES_PASSWORD:-tokedex-local-postgres}@postgres:5432/tokedex
       - TOKEDEX_DATABASE_MIGRATE=${TOKEDEX_DATABASE_MIGRATE:-auto}
+      - TOKEDEX_CATALOGUE_ACKNOWLEDGE
       - TOKEDEX_REDIS_URL=redis://redis:6379
       - TOKEDEX_OBSERVABILITY_TEXT_CAPTURE=0
       # The public URL browsers open the dashboard at, and the proxies whose
@@ -124,6 +125,7 @@ services:
       - REKA_API_KEY
       - SARVAM_API_KEY
       - UPSTAGE_API_KEY
+      - VERDA_API_KEY
       - CLOUDFLARE_WORKERS_AI_API_KEY
       - CLOUDFLARE_WORKERS_AI_ACCOUNT_ID
       - DATABRICKS_API_KEY

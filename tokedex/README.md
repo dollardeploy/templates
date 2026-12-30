@@ -15,7 +15,8 @@ Data is persisted in Docker volumes. The key that encrypts stored provider crede
 
 | Env | Default | Description |
 | --- | --- | --- |
-| `TOKEDEX_IMAGE_TAG` | `0.1.1` | Gateway image tag. Change and redeploy to upgrade |
+| `TOKEDEX_IMAGE_TAG` | `0.1.8` | Gateway image tag. Change and redeploy to upgrade |
+| `TOKEDEX_CATALOGUE_ACKNOWLEDGE` | unset | Approves one model catalogue upgrade that stopped for review: set it to the `sha256:...` digest from the gateway log and redeploy |
 | `POSTGRES_IMAGE_TAG` | `17` | PostgreSQL image tag |
 | `REDIS_IMAGE_TAG` | `7` | Redis image tag |
 | `TOKEDEX_MASTER_KEY` | generated | Dashboard sign-in key. Changing it replaces the sign-in key |
