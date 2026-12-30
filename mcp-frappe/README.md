@@ -36,6 +36,8 @@ You can configure the service using environment variables:
 - `FRAPPE_URL`: URL of the Frappe server (default: http://localhost:8000)
 - `FRAPPE_API_KEY`: API key for Frappe (default: frappe)
 - `FRAPPE_API_SECRET`: API secret for Frappe (default: 123)
+- `APP_HOSTNAME`: Public hostname clients connect to, without the port (default: localhost). MCP Proxy answers `421 Invalid Host header` to any other non-local hostname. DollarDeploy sets it automatically
+- `MCP_PROXY_VERSION`: Git tag of MCP Proxy to install, used when the image is built (default: v0.15.3)
 
 Example:
 

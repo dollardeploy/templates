@@ -35,6 +35,7 @@ app:
   allowAccessFrom: "${USER_IPADDRESS}"
   env:
     PORT: 8096
+    MCP_PROXY_VERSION: "v0.15.3"
     FRAPPE_URL: http://localhost:8000
     FRAPPE_API_KEY: frappe
     FRAPPE_API_SECRET: 123
