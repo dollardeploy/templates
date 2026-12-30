@@ -3601,7 +3601,7 @@
       "mainPort": 3000,
       "env": {
         "PORT": "3000",
-        "TOKEDEX_IMAGE_TAG": "0.1.1",
+        "TOKEDEX_IMAGE_TAG": "0.1.8",
         "POSTGRES_IMAGE_TAG": "17",
         "REDIS_IMAGE_TAG": "7",
         "TOKEDEX_MASTER_KEY": "${GENERATED_SECRET}",
@@ -3613,9 +3613,9 @@
         "DOCKER_COMPOSE_WAIT_TIMEOUT": 300
       }
     },
-    "postLaunchNote": "Open the app URL and sign in with the master key from the\n`TOKEDEX_MASTER_KEY` environment variable.\n\nAdd provider keys in the dashboard, or as app environment variables\n(`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, ...) and redeploy.\nThen create a virtual key and use `${APP_URL}/v1` as the OpenAI-compatible\nbase URL in your apps.\n\n> To upgrade, change `TOKEDEX_IMAGE_TAG` and redeploy. Do not change\n> `TOKEDEX_POSTGRES_PASSWORD` after the first launch.\n",
+    "postLaunchNote": "Open the app URL and sign in with the master key from the\n`TOKEDEX_MASTER_KEY` environment variable.\n\nAdd provider keys in the dashboard, or as app environment variables\n(`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, ...) and redeploy.\nThen create a virtual key and use `${APP_URL}/v1` as the OpenAI-compatible\nbase URL in your apps.\n\n> To upgrade, back up first, then change `TOKEDEX_IMAGE_TAG` and redeploy.\n> Do not change `TOKEDEX_POSTGRES_PASSWORD` after the first launch.\n",
     "createdAt": "2026-12-03T22:20:17+02:00",
-    "updatedAt": "2026-12-03T22:20:17+02:00"
+    "updatedAt": "2026-12-31T00:26:58+02:00"
   },
   {
     "id": "twenty-crm",
