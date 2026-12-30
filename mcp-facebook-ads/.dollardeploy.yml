@@ -28,5 +28,6 @@ app:
   env:
     PORT: 8096
     FB_TOKEN: dummy_facebook_access_token
+    MCP_PROXY_VERSION: "v0.15.3"
 
 
