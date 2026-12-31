@@ -3649,7 +3649,7 @@
         "APP_SECRET": "${GENERATED_HASH}",
         "SERVER_URL": "${APP_URL}",
         "PGPASSWORD_SUPERUSER": "${GENERATED_PWD}",
-        "TAG": "v2.73.0",
+        "TAG": "v2.74.0",
         "STORAGE_TYPE": "local",
         "PORT": 3000,
         "PG_DATABASE_HOST": "db",
@@ -3667,7 +3667,7 @@
       ]
     },
     "createdAt": "2024-12-02T18:08:35+02:00",
-    "updatedAt": "2026-12-23T16:27:20+02:00"
+    "updatedAt": "2026-12-31T03:15:21+02:00"
   },
   {
     "id": "umami",
