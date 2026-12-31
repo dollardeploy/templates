@@ -1825,12 +1825,11 @@
       "allowAccessFrom": "${USER_IPADDRESS}",
       "env": {
         "PORT": 8096,
-        "FB_TOKEN": "dummy_facebook_access_token",
-        "MCP_PROXY_VERSION": "v0.15.3"
+        "FB_TOKEN": "dummy_facebook_access_token"
       }
     },
     "createdAt": "2025-04-28T18:32:23+03:00",
-    "updatedAt": "2026-12-31T06:04:06+02:00"
+    "updatedAt": "2026-12-31T06:12:27+02:00"
   },
   {
     "id": "mcp-frappe",
