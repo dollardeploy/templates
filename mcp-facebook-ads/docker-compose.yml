@@ -4,8 +4,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        MCP_PROXY_VERSION: ${MCP_PROXY_VERSION:-v0.15.3}
     ports:
       - "127.0.0.1:${PORT:-8096}:8096"
     volumes:
@@ -13,4 +11,3 @@ services:
     environment:
       - FB_TOKEN=${FB_TOKEN:-dummy_facebook_access_token}
       - PORT=${PORT:-8096}
-      - APP_HOSTNAME=${APP_HOSTNAME:-localhost}
