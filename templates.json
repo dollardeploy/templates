@@ -1894,7 +1894,7 @@
       "backupCmd": "docker compose exec postgres pg_dumpall -U metabase > metabase.sql",
       "env": {
         "PORT": "3000",
-        "METABASE_VERSION": "v0.65.9.2"
+        "METABASE_VERSION": "v0.65.10"
       }
     },
     "introVideoUrl": "https://www.youtube-nocookie.com/embed/dnT2Xj52mnk",
@@ -1904,7 +1904,7 @@
       "docker"
     ],
     "createdAt": "2025-01-26T11:33:21+02:00",
-    "updatedAt": "2026-12-16T23:02:56-08:00"
+    "updatedAt": "2026-12-31T03:05:31+02:00"
   },
   {
     "id": "miniflux",
