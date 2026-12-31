@@ -4,6 +4,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        MCP_PROXY_VERSION: ${MCP_PROXY_VERSION:-v0.15.3}
     ports:
       - "127.0.0.1:${PORT:-8096}:8096"
     volumes:
@@ -13,3 +15,4 @@ services:
       - FRAPPE_API_KEY=${FRAPPE_API_KEY:-frappe}
       - FRAPPE_API_SECRET=${FRAPPE_API_SECRET:-123}
       - PORT=${PORT:-8096}
+      - APP_HOSTNAME=${APP_HOSTNAME:-localhost}
