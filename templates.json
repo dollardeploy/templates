@@ -935,7 +935,7 @@
       "dockerComposeFile": "docker-compose.yml",
       "env": {
         "PORT": "8080",
-        "DOZZLE_VERSION": "v11.6.5",
+        "DOZZLE_VERSION": "v11.6.7",
         "DOZZLE_AUTH_PROVIDER": "simple",
         "DOZZLE_ENABLE_ACTIONS": true,
         "DOZZLE_ENABLE_SHELL": true,
@@ -945,7 +945,7 @@
     },
     "postLaunchNote": "Dozzle username: admin, password: ${GENERATED_PWD}\n",
     "createdAt": "2025-07-29T21:21:40+03:00",
-    "updatedAt": "2026-12-27T12:03:58+02:00"
+    "updatedAt": "2027-01-01T21:03:49+02:00"
   },
   {
     "id": "erpnext",
